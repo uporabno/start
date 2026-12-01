@@ -10348,5 +10348,138 @@
         "16h": 15.7
       }
     }
+  },
+  {
+    "datum": "2026-12-01",
+    "postaje": {
+      "Božava": {
+        "06h": null,
+        "07h": 16.0,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "CrikvenicaA": {
+        "06h": null,
+        "07h": null,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "DubrovnikA": {
+        "06h": 18.0,
+        "07h": 17.8,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "Komiža": {
+        "06h": null,
+        "07h": 17.6,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "Mali LosinjA": {
+        "06h": 15.6,
+        "07h": 15.5,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "MalinskaA": {
+        "06h": 13.2,
+        "07h": 13.2,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "Mljet-Malo jezeroA": {
+        "06h": 14.8,
+        "07h": 14.9,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "Mljet-Veliko jezeroA": {
+        "06h": 16.0,
+        "07h": 15.9,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "Mljet-otvoreno moreA": {
+        "06h": 16.9,
+        "07h": 16.8,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "OpatijaA": {
+        "06h": 13.5,
+        "07h": 13.4,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "Pula": {
+        "06h": null,
+        "07h": 14.9,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "Rab": {
+        "06h": null,
+        "07h": 13.6,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "Rovinj-Sv.Ivan n/p": {
+        "06h": null,
+        "07h": 15.2,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "Split": {
+        "06h": null,
+        "07h": 16.0,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "Šibenik": {
+        "06h": null,
+        "07h": 15.0,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      },
+      "ZadarA": {
+        "06h": 15.4,
+        "07h": 15.5,
+        "10h": null,
+        "13h": null,
+        "14h": null,
+        "16h": null
+      }
+    }
   }
 ]
