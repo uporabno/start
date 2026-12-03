@@ -4366,5 +4366,46 @@
       "Lastovo": 11.1,
       "Palagruža": 10.4
     }
+  },
+  {
+    "datum": "2026-12-03",
+    "ura": "18:58",
+    "postaje": {
+      "Zagreb-Maksimir": -3.4,
+      "Zagreb-aerodrom": -4.4,
+      "Puntijarka (Medvednica)": 1.4,
+      "VaraždinA": -4.3,
+      "KriževciA": -3.5,
+      "Bilogora": -5.1,
+      "DaruvarA": -3.9,
+      "BjelovarA": -3.9,
+      "Gorice (kod Nove Gradiške)": -4.2,
+      "KutjevoA": -5.2,
+      "Slavonski BrodA": -3.3,
+      "Osijek-ČepinA": -4.9,
+      "GradišteA": -5.3,
+      "OgulinA": -4.8,
+      "NP Plitvička jezeraA": -4.1,
+      "GospićA": -4.9,
+      "Pula-aerodrom": 4.0,
+      "PorerA": 10.4,
+      "Sv. Ivan na pučiniA": 9.5,
+      "OpatijaA": 6.1,
+      "Rijeka-aerodrom": 6.2,
+      "MalinskaA": 4.5,
+      "CrikvenicaA": 5.3,
+      "RabA": 6.4,
+      "Mali LošinjA": 7.8,
+      "Zadar-aerodrom": 4.8,
+      "KninA": 4.0,
+      "ŠibenikA": 8.0,
+      "Split-aerodrom": 10.8,
+      "HvarA": 10.7,
+      "PločeA": 7.3,
+      "DubrovnikA": 11.6,
+      "Dubrovnik-aerodrom": 9.4,
+      "PrevlakaA": 10.8,
+      "LastovoA": 10.7
+    }
   }
 ]
