@@ -4487,5 +4487,17 @@
       "PrevlakaA": 11.3,
       "LastovoA": 10.9
     }
+  },
+  {
+    "datum": "2026-12-07",
+    "ura": "00:11",
+    "postaje": {
+      "Zagreb-aerodrom": -3.6,
+      "Pula-aerodrom": 3.1,
+      "Rijeka-aerodrom": 1.0,
+      "Zadar-aerodrom": 2.7,
+      "Split-aerodrom": 3.6,
+      "Dubrovnik-aerodrom": 2.9
+    }
   }
 ]
