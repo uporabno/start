@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1116">
+<title>Enigma 2026</title>
+<link rel="icon" href="enigma.ico">
+<link rel="stylesheet" href="enigma.css">
+</head>
+<body>
+
+<header>
+    <h1><span>E</span><span>N</span><span>I</span><span>G</span><span>M</span><span>A</span></h1>
+    <p id="status">Nalagam slovar …</p>
+</header>
+
+<form id="form" autocomplete="off">
+    <div class="seg" id="modes">
+        <button type="button" data-m="word" class="on">Črke gesla</button>
+        <button type="button" data-m="desc">Opis</button>
+        <button type="button" data-m="anagram">Anagram</button>
+    </div>
+
+    <section id="sec-word">
+        <div class="field">
+            <input id="pattern" type="search" placeholder="npr. E?IG?A" autocapitalize="characters" spellcheck="false" aria-label="Znane črke">
+            <button type="button" class="key" data-k="?" title="Ena neznana črka">?</button>
+            <button type="button" class="key" data-k="*" title="Poljubno mnogo črk">✱</button>
+        </div>
+        <div id="cells" aria-hidden="true"></div>
+        <div class="row">
+            <label class="num">Število črk <input id="length" type="number" min="1" max="60" placeholder="vse"></label>
+            <label><input type="checkbox" id="prefix"> dolžina poljubna (geslo se le začne tako)</label>
+        </div>
+    </section>
+
+    <section id="sec-desc">
+        <div class="field">
+            <input id="words" type="search" placeholder="Besede iz opisa, npr. slovenski pesnik" spellcheck="false" aria-label="Besede iz opisa">
+        </div>
+        <div class="row">
+            <label><input type="radio" name="op" value="and" checked> vse besede</label>
+            <label><input type="radio" name="op" value="or"> katera koli</label>
+            <label><input type="checkbox" id="inWord" checked> išči tudi v geslu</label>
+        </div>
+    </section>
+
+    <section id="sec-anagram" hidden>
+        <div class="field">
+            <input id="letters" type="search" placeholder="Premešane črke, ? = poljubna" autocapitalize="characters" spellcheck="false" aria-label="Črke za anagram">
+        </div>
+    </section>
+
+    <div class="row end">
+        <span id="count"></span>
+        <button type="button" id="clear">Počisti</button>
+    </div>
+</form>
+
+<main>
+    <ul id="results"></ul>
+    <button type="button" id="more" hidden>Pokaži več</button>
+    <div id="help">
+        <p><b>?</b> (ali <b>.</b> <b>_</b>) je ena neznana črka, <b>*</b> (ali <b>%</b>) poljubno mnogo črk.</p>
+        <p>Presledki in ločila v geslu se ne štejejo, tako kot v križanki. Polje <b>Opis</b> lahko kombiniraš s črkami gesla.</p>
+        <p>Klik na geslo ga skopira. V slovarju so možne napake.</p>
+    </div>
+</main>
+
+<div id="toast" hidden></div>
+
+<script src="enigma-data.js"></script>
+<script src="enigma.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    const BASE = '../ck100/';
+    const BASE = '../ck100-claude2026/';
     const $ = id => document.getElementById(id);
     const boats = ck100Data.map(b => ({ ...b, no: parseInt(b.oznaka.replace(/\D/g, ''), 10), found: !!b.datum }));
     const found = boats.filter(b => b.found);

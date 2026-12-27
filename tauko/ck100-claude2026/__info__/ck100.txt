@@ -21,9 +21,9 @@ Naredi še HTML aplikacijo za pc, ki prebere ta json in prikaže podatke.
 --
 
 Nove slike - postopek:
-1. Nove slike dodaj v e:\GitHub\uporabno\start\tauko\ck100\jpg-original\
+1. Nove slike dodaj v e:\GitHub\uporabno\start\tauko\ck100-claude2026\jpg-original\
 2. Datum datotek (created/modified/accessed) v jpg-original nastavi iz EXIF DateTimeOriginal
-3. Pomanjšaj v e:\GitHub\uporabno\start\tauko\ck100\jpg-small\, 1440x1080 (JPEG quality=90, brez optimize),
+3. Pomanjšaj v e:\GitHub\uporabno\start\tauko\ck100-claude2026\jpg-small\, 1440x1080 (JPEG quality=90, brez optimize),
    isto ime + pripona "-small" pred .jpg (npr. ck003---20260802_072314-small.jpg)
 4. Datum datotek v jpg-small uskladi z EXIF datumom iz ustreznega originala v jpg-original
    (pomanjšane slike same ne nosijo EXIF podatkov)
@@ -33,5 +33,5 @@ Nove slike - postopek:
 --
 
 Lokacija projekta (od 06.11.2026):
-Vse delo (HTML, CSS, JS, slike) poteka v e:\GitHub\uporabno\start\tauko\ck100\
+Vse delo (HTML, CSS, JS, slike) poteka v e:\GitHub\uporabno\start\tauko\ck100-claude2026\
 (prej e:\Claude\Html\CK100\)
