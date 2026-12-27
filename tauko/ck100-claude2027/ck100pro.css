@@ -45,11 +45,8 @@ h1 { font-size: 36px; letter-spacing: 6px; line-height: 1.1; }
 .title .sub { color: var(--muted); font-size: 13px; }
 
 nav {
-    position: sticky; top: 0; z-index: 5;
     display: flex; flex-wrap: wrap; gap: 10px;
     padding: 10px 0;
-    background: rgba(6, 18, 31, .92);
-    backdrop-filter: blur(8px);
 }
 .seg { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
 .seg button { background: none; border: 0; border-radius: 7px; padding: 6px 14px; color: var(--muted); }
