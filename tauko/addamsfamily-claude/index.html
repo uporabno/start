@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#14101f">
+<title>The Addams Family – Labirint</title>
+<link rel="icon" href="img/box.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7H4V2M4.5 7A9 9 0 1 1 3 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M4 21c0-4.5 3.6-7 8-7s8 2.5 8 7z" fill="currentColor"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 5l8 11H4z" fill="currentColor"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 19L4 8h16z" fill="currentColor"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M5 12l11-8v16z" fill="currentColor"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M19 12L8 4v16z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+<div id="app">
+  <header id="hud">
+    <div class="stat"><span class="lbl">Stopnja</span><b id="hudLevel">1</b></div>
+    <h1>The Addams Family</h1>
+    <div class="stat"><span class="lbl">Poteze</span><b id="hudMoves">0</b><small id="hudBest"></small></div>
+  </header>
+
+  <main id="stageWrap">
+    <canvas id="board" width="800" height="560"></canvas>
+    <div id="toast" role="status"></div>
+  </main>
+
+  <footer id="bar">
+    <div class="group">
+      <button id="btnUndo" class="btn" title="Razveljavi (Z)"><svg class="ic"><use href="#i-undo"/></svg><span>Razveljavi</span></button>
+      <button id="btnRestart" class="btn dyn" title="Začni znova (R)"><img id="dynImg" src="img/dynamite-1.png" alt=""><span>Znova</span></button>
+      <button id="btnLevels" class="btn" title="Izbira stopnje (L)"><svg class="ic"><use href="#i-grid"/></svg><span>Stopnje</span></button>
+    </div>
+    <div id="dpad" aria-label="Smerne tipke">
+      <button data-d="u" aria-label="Gor"><svg class="ic"><use href="#i-up"/></svg></button>
+      <button data-d="l" aria-label="Levo"><svg class="ic"><use href="#i-left"/></svg></button>
+      <button data-d="d" aria-label="Dol"><svg class="ic"><use href="#i-down"/></svg></button>
+      <button data-d="r" aria-label="Desno"><svg class="ic"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="group">
+      <button id="btnMusic" class="btn" title="Glasba (M)"><svg class="ic"><use href="#i-music"/></svg><span id="musicLbl">Klasična</span></button>
+      <button id="btnSound" class="btn icon" title="Zvočni učinki"><svg class="ic on"><use href="#i-vol"/></svg><svg class="ic offi"><use href="#i-mute"/></svg></button>
+      <button id="btnChar" class="btn" title="Zamenjaj lik"><svg class="ic"><use href="#i-user"/></svg><span>Lik</span></button>
+    </div>
+  </footer>
+</div>
+
+<!-- Začetni zaslon / izbira lika -->
+<section id="intro" class="overlay show">
+  <div class="card">
+    <h2>The Addams Family</h2>
+    <p class="sub">Pretisni škatle in pripelji lik do izhoda na desni.</p>
+    <div id="chars">
+      <button class="char" data-c="gomez"><canvas width="160" height="160"></canvas><span>Gomez</span></button>
+      <button class="char" data-c="tish"><canvas width="160" height="160"></canvas><span>Tish</span></button>
+      <button class="char" data-c="lurch"><canvas width="160" height="160"></canvas><span>Lurch</span></button>
+    </div>
+    <button id="btnPlay" class="primary">Igraj</button>
+    <p class="hint">Puščice / WASD · Z razveljavi · R znova · potegni s prstom</p>
+  </div>
+</section>
+
+<!-- Izbira stopnje -->
+<section id="levelsDlg" class="overlay">
+  <div class="card wide">
+    <h2>Izberi stopnjo</h2>
+    <div id="levelGrid"></div>
+    <button id="btnCloseLevels" class="primary">Zapri</button>
+  </div>
+</section>
+
+<script src="js/levels.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
