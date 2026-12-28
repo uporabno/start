@@ -45,12 +45,12 @@
         .player-top { top: 10px; left: 245px; transform: none; width: 340px; height: 217px; overflow: hidden; }
         .info-panel { position: absolute; top: 10px; right: 10px; width: 221px; height: 217px; background: linear-gradient(135deg, #ececec 0%, #d8d8d8 50%, #c8c8c8 100%); padding: 10px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden; }
         .tournament-panel { position: absolute; top: 10px; left: 10px; width: 221px; height: 217px; background: linear-gradient(135deg, #ececec 0%, #d8d8d8 50%, #c8c8c8 100%); padding: 10px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden; }
-        .tournament-panel .game-info-table { margin-top: 11px; }
+        .tournament-panel .game-info-table { margin-top: 5px; }
         .tournament-panel .game-info-table th, .tournament-panel .game-info-table td { padding: 0px 5px 0px 3px; font-size: 0.65em; line-height: 1; text-align: right; }
         .tournament-panel .game-info-table th { text-align: center; padding-right: 2px; border: none; background: transparent; }
         .tournament-panel .game-info-table tbody tr { height: 1.1em; }
         .tournament-panel .game-info-table td:first-child { text-align: left; font-weight: bold; }
-        .tournament-panel .mini-avatar { width: 21px; height: 21px; vertical-align: middle; }
+        .tournament-panel .mini-avatar { width: 17px; height: 17px; vertical-align: middle; }
         .info-panel-section { margin-bottom: 5px; padding: 4px; border: 1px solid #ccc; border-radius: 3px; background: #f9f9f9; }
         .info-panel-section:last-child { margin-bottom: 0; }
         .info-panel-section.no-border { border: none; background: transparent; padding: 0; margin-bottom: 3px; display: flex; justify-content: space-between; align-items: center; }
@@ -136,6 +136,8 @@
         .player-left .card.selected { transform: translateX(20px); box-shadow: 0 6px 12px rgba(255,215,0,0.4); border-color: gold; }
         .player-right .card.selected { transform: translateX(-20px); box-shadow: 0 6px 12px rgba(255,215,0,0.4); border-color: gold; }
         .card.disabled { opacity: 0.5; cursor: not-allowed; }
+        .player-you .card.ne-sme { filter: brightness(0.6); }
+        .player-you .card.predlog { box-shadow: 0 0 0 3px gold, 0 4px 10px rgba(0,0,0,0.4); }
         .card-back { width: 100%; height: 100%; background: url('images/karte/hrbtna.png') center/cover no-repeat; border-radius: 0; }
         .card-suit { font-size: 2em; margin-bottom: 3px; }
         .card-value { font-size: 1.2em; font-weight: bold; }
@@ -146,8 +148,15 @@
         .card-red { color: #e74c3c; }
         .card-black { color: #2c3e50; }
         .center-area { position: absolute; top: 237px; left: 50%; transform: translateX(-50%); width: 340px; height: 340px; background: url('images/razno/miza.png') center/cover no-repeat; border-radius: 50%; box-shadow: inset 0 0 50px rgba(0,0,0,0.3), 0 5px 20px rgba(0,0,0,0.4); }
-        .talon { position: absolute; top: 20px; left: 20px; display: none; gap: 5px; }
-        .talon-card { width: 48px; height: 64px; border-radius: 5px; background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%); box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .talon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: none; }
+        .talon.visible { display: flex; }
+        .talon-card { width: 44px; height: 60px; border-radius: 4px; background: url('images/karte/hrbtna.png') center/cover no-repeat; box-shadow: 0 2px 4px rgba(0,0,0,0.4); }
+        .talon-card + .talon-card { margin-left: -26px; }
+        .talon-navodilo { color: white; text-align: center; font-size: 0.9em; margin-bottom: 15px; }
+        #kontraModal, #talonModal { background: rgba(0, 0, 0, 0.72); }
+        .player-area.ne-igra { opacity: 0.35; }
+        .mini-avatar.ne-igra { opacity: 0.3; }
+        .win-turneja { margin: 10px 0 16px; font-weight: bold; color: #2e59d9; }
         .table-cards { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 260px; height: 260px; }
         .table-card { position: absolute; width: 71px; height: 96px; transition: all 0.5s ease; }
         .table-card[data-player="0"] { bottom: 0; left: 50%; transform: translateX(-50%); }
@@ -226,7 +235,10 @@
         .close:hover { color: #000; }
         .game-type-buttons { display: flex; flex-direction: row; gap: 15px; justify-content: center; }
         .btn-game-type { padding: 15px 20px; font-size: 1.5em; font-weight: bold; border: 3px solid white; background: white; color: #2e59d9; border-radius: 50%; cursor: pointer; transition: all 0.3s ease; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; }
+        .igra-izbira { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; color: white; font-size: 0.8em; font-weight: bold; text-shadow: 0 1px 3px black; }
+        .igra-izbira .btn-game-type { font-size: 1.9em; }
         .btn-game-type:hover { background: white; transform: scale(1.1); box-shadow: 0 4px 12px rgba(255, 255, 255, 0.5); }
+        .btn-game-type:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
         .btn-game-type.suggested {
             background: #ffd700;
             color: #2e59d9;
@@ -251,7 +263,7 @@
         .suit-buttons { display: flex; gap: 10px; justify-content: center; }
         .btn-suit { padding: 8px 12px; font-size: 1.3em; font-weight: bold; border: 3px solid #000; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; min-width: 45px; }
         .btn-suit:hover { transform: scale(1.05); }
-        .btn-suit.selected { background: #2e59d9; color: white; }
+        .btn-suit.selected { border-color: gold; box-shadow: 0 0 0 3px gold, 0 0 14px 4px rgba(255,215,0,0.7); }
         .btn-suit[data-suit="0"], .btn-suit[data-suit="2"] { color: #e74c3c; }
         .btn-suit[data-suit="1"], .btn-suit[data-suit="3"] { color: #000; }
         .card-type-buttons { display: flex; gap: 10px; justify-content: center; }
@@ -304,9 +316,12 @@
         .btn-success:hover { background: linear-gradient(90deg, #2ecc71 0%, #27ae60 50%, #2ecc71 100%); }
         /* Win modal CSS */
         .win-modal { min-width: 500px; text-align: center; padding: 30px; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
-        .win-modal h2 { margin-bottom: 25px; font-size: 2.2em; color: #27ae60; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        .win-modal h2 { margin-bottom: 12px; font-size: 2.2em; color: #27ae60; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
         .win-message { font-size: 1.3em; font-weight: bold; margin-bottom: 15px; color: #2e59d9; }
-        .win-points { font-size: 1.2em; margin-bottom: 25px; color: #555; }
+        .win-points { font-size: 1.2em; margin-bottom: 12px; color: #555; }
+        .win-opis { margin-bottom: 8px; color: #444; }
+        #winRazlog { margin-bottom: 20px; }
+        .win-modal h2.izguba { color: #c0392b; }
         .win-winners { display: flex; justify-content: center; gap: 20px; margin: 20px 0; }
         .win-winner-card { display: flex; flex-direction: column; align-items: center; }
         .win-winner-img { width: 80px; height: 80px; border-radius: 50%; border: 3px solid #27ae60; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
@@ -379,7 +394,7 @@
                                 </tr>
                             </thead>
                             <tbody id="tournamentScoreTable">
-                                <tr><td>1.</td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td></tr>
                                 <tr><td></td><td></td><td></td><td></td><td></td></tr>
                                 <tr><td></td><td></td><td></td><td></td><td></td></tr>
                                 <tr><td></td><td></td><td></td><td></td><td></td></tr>
@@ -396,10 +411,10 @@
                 <div class="game-type-selection" id="gameTypeSelection">
                     <h2>Izberi tip igre</h2>
                     <div class="game-type-buttons">
-                        <button class="btn-game-type" data-type="3">3</button>
-                        <button class="btn-game-type" data-type="6">6</button>
-                        <button class="btn-game-type" data-type="9">9</button>
-                        <button class="btn-game-type" data-type="12">12</button>
+                        <div class="igra-izbira"><button class="btn-game-type" data-type="3">3</button><span>Navadna</span></div>
+                        <div class="igra-izbira"><button class="btn-game-type" data-type="6">6</button><span>Šnop'c</span></div>
+                        <div class="igra-izbira"><button class="btn-game-type" data-type="9">9</button><span>Berač</span></div>
+                        <div class="igra-izbira"><button class="btn-game-type" data-type="12">12</button><span>Durhmaraš</span></div>
                     </div>
                 </div>
                 <!-- Konec igre overlay premaknjen iz game-board -->
@@ -422,6 +437,21 @@
                         <div class="trump-confirm-buttons">
                             <button class="btn-trump-confirm" id="btnConfirmTrumpOverlay" disabled>Izberi aduta</button>
                         </div>
+                    </div>
+                </div>
+                <div class="game-type-selection" id="kontraModal">
+                    <h2 id="kontraNaslov">Kontra?</h2>
+                    <div class="kontra-buttons">
+                        <button class="btn btn-danger" id="btnKontra">Kontra</button>
+                        <button class="btn btn-secondary" id="btnNoKontra">Ne</button>
+                    </div>
+                </div>
+                <div class="game-type-selection" id="talonModal">
+                    <h2>Zamenjaj 2 karti s talonom</h2>
+                    <p class="talon-navodilo">Klikni svoji dve karti. Za vsak odvržen A ali 10 dobijo nasprotniki 10 pik.</p>
+                    <div class="kontra-buttons">
+                        <button class="btn btn-success" id="btnConfirmTalon">Zamenjaj</button>
+                        <button class="btn btn-secondary" id="btnBrezTalona">Brez menjave</button>
                     </div>
                 </div>
                 <!-- Win overlay premaknjen iz game-board -->
@@ -533,7 +563,7 @@
             <div class="settings-group settings-group-full">
                 <div class="settings-title">Ostalo</div>
                 <div class="settings-row">
-                    <label class="checkbox-label"><input type="checkbox" id="chkPrikazujLog" checked> Prikazuj cel log</label>
+                    <label class="checkbox-label"><input type="checkbox" id="chkPrikazujLog"> Prikazuj cel log</label>
                     <button id="btnShraniLog" class="btn btn-small btn-secondary">Shrani log</button>
                     <button id="btnPocistiLog" class="btn btn-small btn-secondary">Počisti log</button>
                 </div>
@@ -587,9 +617,13 @@
     <!-- Win modal -->
     <div id="winOverlay" class="modal">
         <div class="modal-content win-modal">
-            <h2 id="winTitle">Zmagovalci:</h2>
+            <h2 id="winIzid"></h2>
+            <div id="winTitle" class="win-message">Zmagovalci:</div>
             <div id="winWinners" class="win-winners"></div>
             <div id="winPoints" class="win-points"></div>
+            <div id="winPike" class="win-opis"></div>
+            <div id="winRazlog" class="win-opis"></div>
+            <div id="winTurneja" class="win-turneja"></div>
             <button id="btnNextGame" class="btn btn-success">Naprej</button>
         </div>
     </div>
@@ -614,23 +648,6 @@
                     <button class="btn-trump-confirm" id="btnConfirmTrump" disabled>Izberi aduta</button>
                 </div>
             </div>
-        </div>
-    </div>
-    <div id="kontraModal" class="modal">
-        <div class="modal-content">
-            <h2>Kontra?</h2>
-            <div class="kontra-buttons">
-                <button class="btn btn-danger" id="btnKontra">Kontra</button>
-                <button class="btn btn-secondary" id="btnNoKontra">Ne</button>
-            </div>
-        </div>
-    </div>
-    <div id="talonModal" class="modal">
-        <div class="modal-content">
-            <h2>Zamenjaj karte s talonom</h2>
-            <p>Klikni na svoje karte za zamenjavo (izberi 2 karti)</p>
-            <div class="talon-display" id="talonDisplay"></div>
-            <button class="btn btn-primary" id="btnConfirmTalon">Potrdi zamenjavo</button>
         </div>
     </div>
     <div id="stihiModal" class="modal">
@@ -697,7 +714,7 @@
                 </ul>
 
                 <h3>Izbira igre</h3>
-                <p>Po vrstem redu igralci izberejo igro. Igra se najmočnejšo izbrano igro.</p>
+                <p>Po vrstem redu igralci izberejo igro. Igra se najmočnejšo izbrano igro. Nasprotniki lahko nato rečejo kontra: točke te igre štejejo dvojno.</p>
                 <p>Možne igre:</p>
                 <ul>
                     <li><strong>Navadna igra</strong> <em>(vrednost igre 3 točke)</em><br>
@@ -726,7 +743,7 @@
 
     // Constants
     const C = {
-        NULL: -1, KARTA_NULL: -1,
+        NULL: -1, KARTA_NULL: -1, BARVA_NULL: -1, TIP_NULL: -1,
         BARVA_S: 0, BARVA_P: 1, BARVA_K: 2, BARVA_X: 3,
         TIP_A: 0, TIP_10: 1, TIP_K: 2, TIP_Q: 3, TIP_J: 4,
         IGRA_TIP_3: 3, IGRA_TIP_6: 6, IGRA_TIP_9: 9, IGRA_TIP_12: 12,
@@ -797,9 +814,8 @@
             igralec_tocke: [0,0,0,0], igralec_na_turneji: [false,false,false,false], igralec_se_igra: [false,false,false,false],
             stevilo_igralcev_zacetek: 0, stevilo_igralcev_trenutno: 0 },
         tocke_turneje: {
-            tocke_igre: Array(101).fill(null).map(() => ({ tocke_igralca: [0,0,0,0] })),
-            tocke_skupaj_z_igro: Array(101).fill(null).map(() => ({ tocke_igralca: [0,0,0,0] })),
-            stevilo_iger: 0, max_stevilo_tock: 0
+            tocke_igre: [], // za vsako igro točke štirih igralcev
+            max_stevilo_tock: 0
         },
         nastavitve: {
             log_full_log: false, igralec_ime: ['Bober','Pingu','Opica','Medo'],
@@ -826,142 +842,289 @@
         get_Tip_Karte(k){return k%5},
         get_Vrednost_Karte(k){const t=this.get_Tip_Karte(k);if(t===C.TIP_A)return 11;if(t===C.TIP_10)return 10;if(t===C.TIP_K)return 4;if(t===C.TIP_Q)return 3;if(t===C.TIP_J)return 2;return 0},
         get_Opis_Karte(k){return C.BARVA_IMENA[this.get_Barva_Karte(k)]+' '+C.TIP_IMENA[this.get_Tip_Karte(k)]},
-        get_Opis_Igre(i){if(i===C.IGRA_TIP_3)return 'Navadna igra';if(i===C.IGRA_TIP_6)return 'Šnop\'c';if(i===C.IGRA_TIP_9)return 'Beraš';if(i===C.IGRA_TIP_12)return 'Druhmaraš';return i.toString()},
+        get_Opis_Igre(i){if(i===C.IGRA_TIP_3)return 'Navadna igra';if(i===C.IGRA_TIP_6)return 'Šnop\'c';if(i===C.IGRA_TIP_9)return 'Berač';if(i===C.IGRA_TIP_12)return 'Durhmaraš';return i.toString()},
         get_Igralec_Ime(p,v){return (v?'Igralec ':'igralec ')+p+' ('+gameData.nastavitve.igralec_ime[p]+')'},
         set_Na_Potezi_Naslednji_Igralec(){gameData.igra.igralec_na_potezi=(gameData.igra.igralec_na_potezi+1)%4;if(!gameData.igra.igralec_igra[gameData.igra.igralec_na_potezi])this.set_Na_Potezi_Naslednji_Igralec()},
         mixer_Premesaj_Karte(k){const r=new Array(20).fill(false);for(let i=0;i<20;i++){let l;do{l=Math.floor(Math.random()*20)}while(r[l]);r[l]=true;k[i]=l}gameData.karte_set_pozicija_na_voljo=0;return k},
         createCardElement(cid){const d=document.createElement('div');d.className='card';if(cid===C.KARTA_NULL)return d;const cardNum=String(cid).padStart(2,'0');d.innerHTML='<img src="images/karte/karta-'+cardNum+'.png" class="card-image" alt="Card '+cid+'">';d.dataset.cardId=cid;d.title=this.get_Opis_Karte(cid);return d},
-        createCardBack(cid){const d=document.createElement('div');d.className='card';d.innerHTML='<div class="card-back"></div>';if(cid!==undefined&&cid!==C.KARTA_NULL){d.title=this.get_Opis_Karte(cid);d.dataset.cardId=cid}return d},
+        createCardBack(cid){const d=document.createElement('div');d.className='card';d.innerHTML='<div class="card-back"></div>';if(cid!==undefined&&cid!==C.KARTA_NULL){if(document.getElementById('chkPrikazujLog').checked)d.title=this.get_Opis_Karte(cid);d.dataset.cardId=cid}return d},
         get_Stih_Kdo_Pobere(){const ba=gameData.rufanje_izbrana_karta.barva;let pb=gameData.igra.igralec_zacel_za_stih,bpb=this.get_Barva_Karte(gameData.karte_miza[gameData.igra.igralec_zacel_za_stih]),tpb=this.get_Tip_Karte(gameData.karte_miza[gameData.igra.igralec_zacel_za_stih]);for(let is=gameData.igra.igralec_na_potezi;is<gameData.igra.igralec_na_potezi+4;is++){const i=is%4;if(gameData.igra.igralec_igra[i]){const bi=this.get_Barva_Karte(gameData.karte_miza[i]),ti=this.get_Tip_Karte(gameData.karte_miza[i]);let cur=false;if(gameData.igra.tip_igre===C.IGRA_TIP_3||gameData.igra.tip_igre===C.IGRA_TIP_6){if(bi===bpb){if(ti<tpb)cur=true}else if(bi===ba){if(bpb!==ba)cur=true;else if(ti<tpb)cur=true}if(cur){bpb=bi;tpb=ti;pb=i}}else if(gameData.igra.tip_igre===C.IGRA_TIP_9){if(bi===bpb&&ti>tpb){bpb=bi;tpb=ti;pb=i}}else if(gameData.igra.tip_igre===C.IGRA_TIP_12){if(bi===bpb&&ti<tpb){bpb=bi;tpb=ti;pb=i}}}}return pb}
     };
 
-    // AI Functions
+    // Računalniški igralci (po Delphi uThink.pas in uRuf.pas)
     const ai = {
-        get_Max_Karta_V_Barvi(p,b){let mx=C.NULL,mn=99;for(let k=0;k<8;k++){const c=gameData.karte_igralec[p][k];if(c!==C.KARTA_NULL){const bc=utils.get_Barva_Karte(c),tc=utils.get_Tip_Karte(c);if(bc===b&&tc<mn){mn=tc;mx=c}}}return mx},
-        get_Min_Karta_V_Barvi(p,b){let mi=C.NULL,mx=-1;for(let k=0;k<8;k++){const c=gameData.karte_igralec[p][k];if(c!==C.KARTA_NULL){const bc=utils.get_Barva_Karte(c),tc=utils.get_Tip_Karte(c);if(bc===b&&tc>mx){mx=tc;mi=c}}}return mi},
-        get_Ali_Klice(p,b){let hk=false,hq=false;for(let k=0;k<8;k++){const c=gameData.karte_igralec[p][k];if(c!==C.KARTA_NULL&&utils.get_Barva_Karte(c)===b){const t=utils.get_Tip_Karte(c);if(t===C.TIP_K)hk=true;if(t===C.TIP_Q)hq=true}}return hk&&hq},
+        roka(p){return gameData.karte_igralec[p].filter(k=>k!==C.KARTA_NULL)},
+        ima(p,b,t){return gameData.karte_igralec[p].includes(utils.get_Karta_Id(b,t))},
+        log(m){if(window.game)window.game.log_Add(C_LOG_DEBUG,m)},
+        get_Max_Karta_V_Barvi(p,b){let m=C.NULL;for(const k of this.roka(p))if(utils.get_Barva_Karte(k)===b&&(m===C.NULL||k<m))m=k;return m},
+        get_Min_Karta_V_Barvi(p,b){let m=C.NULL;for(const k of this.roka(p))if(utils.get_Barva_Karte(k)===b&&k>m)m=k;return m},
+        get_Ali_Klice(p,b){return this.ima(p,b,C.TIP_K)&&this.ima(p,b,C.TIP_Q)},
+
+        /* ---------- izbira igre ---------- */
+
+        // Tveganje barve za igri 9 in 12: 0 = varno, 5 = nima najmočnejše karte, NULL = barve nima.
+        tveganje_Barve(karte,b,igra){
+            const ima=[0,1,2,3,4].map(i=>karte.includes(utils.get_Karta_Id(b,igra===C.IGRA_TIP_9?4-i:i)));
+            const st=ima.filter(x=>x).length;
+            if(st===0)return C.NULL;
+            const luknja=ima.indexOf(false);
+            if(luknja===0)return 5;
+            const po=luknja===-1?-1:ima.indexOf(true,luknja);
+            if(po===-1||luknja>=2)return 0;
+            return 5-st-luknja+(po-luknja-1);
+        },
+        // Karte, ki jih igralec pozna: svoje, zamenjani talon in (med igro) pobrani štihi.
+        znane_Karte(p,stihi){
+            const karte=this.roka(p);
+            if(gameData.igra.info_talon_zamenjan&&gameData.igra.igralec_rufa===p)karte.push(...gameData.karte_talon.filter(k=>k!==C.KARTA_NULL));
+            if(stihi)for(let s=0;s<gameData.stihi.stevilo_stihov;s++)karte.push(...gameData.stihi.stih[s].karte.filter(k=>k!==C.KARTA_NULL));
+            return karte;
+        },
+        mogoce_9_12(p,igra){
+            const karte=this.znane_Karte(p,false),tv=gameData.nastavitve.igralec_tveganje[p];
+            const ocene=[0,1,2,3].map(b=>this.tveganje_Barve(karte,b,igra)),skupaj=Math.max(...ocene);
+            this.log('Igralec '+p+' analizira karte za igro '+igra+': tveganje po barvah '+ocene.map((o,b)=>C.BARVA_SYMBOLS[b]+(o===C.NULL?'-':o)).join(' ')+', skupaj '+skupaj+', dovoljeno '+tv+'.');
+            return tv>=skupaj;
+        },
+        mogoce_6(p){
+            // Šnop'c igra skupina, ki je rufala
+            if(!lahko_Napove_6(p))return false;
+            const a=gameData.rufanje_izbrana_karta.barva,rt=gameData.rufanje_izbrana_karta.tip,tv=gameData.nastavitve.igralec_tveganje[p];
+            const [A,D,K,Q,J]=[0,1,2,3,4].map(t=>this.ima(p,a,t));
+            const druge=[0,1,2,3].filter(b=>b!==a);
+            const klic20=druge.some(b=>this.get_Ali_Klice(p,b)),drugAs=druge.some(b=>this.ima(p,b,C.TIP_A));
+            let t=99;
+            if(gameData.igra.stevilo_igralcev===4){
+                if(A&&D&&K&&Q)t=0;
+                else if(A&&K&&Q&&J)t=0;
+                else if(A&&K&&Q&&rt===C.TIP_10)t=0;
+                else if(A&&D&&K&&klic20)t=2;
+                else if(D&&K&&Q&&rt===C.TIP_A)t=2;
+                else if(A&&K&&Q)t=3;
+                else if(A&&D&&(K||Q||J)&&drugAs)t=3;
+            }else{
+                if(A&&D&&K&&Q)t=0;
+                else if(A&&K&&Q&&J)t=0;
+                else if(A&&D&&drugAs&&klic20)t=0;
+                else if(A&&K&&Q)t=5;
+            }
+            this.log('Igralec '+p+' analizira karte za igro 6: '+(t===99?'tveganje je preveliko.':'tveganje je '+t+', dovoljeno '+tv+'.'));
+            return tv>=t;
+        },
         izberi_Igro(p){
-            const tv=gameData.nastavitve.igralec_tveganje[p],kr=[];
-            for(let k=0;k<8;k++)if(gameData.karte_igralec[p][k]!==C.KARTA_NULL)kr.push(gameData.karte_igralec[p][k]);
-
-            // Poenostavljena analiza (HTML verzija ima poenostavljen AI)
-            let hc=0,pr=0;
-            for(let b=0;b<4;b++){
-                const ha=kr.some(c=>utils.get_Barva_Karte(c)===b&&utils.get_Tip_Karte(c)===C.TIP_A),
-                      h10=kr.some(c=>utils.get_Barva_Karte(c)===b&&utils.get_Tip_Karte(c)===C.TIP_10),
-                      hk=kr.some(c=>utils.get_Barva_Karte(c)===b&&utils.get_Tip_Karte(c)===C.TIP_K);
-                if(ha)hc++;
-                if(h10)hc++;
-                if(hk)hc++;
-                if(this.get_Ali_Klice(p,b))pr++;
-            }
-
-            // DEBUG log - analiza za igro 12, 9, 6 (kot v Delphiju uThink.pas:268-284, 329-345, 547-553)
-            const chkLog = document.getElementById('chkPrikazujLog');
-            if(chkLog && chkLog.checked && window.game){
-                // Analiza za igro 12 (Durhmaraš) - kot v uThink.pas:268-284
-                for(let b=0;b<4;b++){
-                    const tveganje = Math.floor(Math.random()*4); // Poenostavljena ocena
-                    window.game.log_Add(C_LOG_DEBUG,'Igralec '+p+' analizira karte za igro 12: za barvo '+b+' je tveganje '+tveganje+'.');
-                }
-                window.game.log_Add(C_LOG_DEBUG,'Igralec '+p+' analizira karte za igro 12: skupna ocena tveganja je '+Math.floor(Math.random()*4)+', max nastavljeno tveganje ima '+tv+'.');
-
-                // Analiza za igro 9 (Berač) - kot v uThink.pas:329-345
-                for(let b=0;b<4;b++){
-                    const tveganje = Math.floor(Math.random()*4);
-                    window.game.log_Add(C_LOG_DEBUG,'Igralec '+p+' analizira karte za igro 9: za barvo '+b+' je tveganje '+tveganje+'.');
-                }
-                window.game.log_Add(C_LOG_DEBUG,'Igralec '+p+' analizira karte za igro 9: skupna ocena tveganja je '+Math.floor(Math.random()*4)+', max nastavljeno tveganje ima '+tv+'.');
-
-                // Analiza za igro 6 (Šnop'c) - kot v uThink.pas:547-553
-                window.game.log_Add(C_LOG_DEBUG,'Igralec '+p+' analizira karte za igro 6: skupna ocena tveganja je '+Math.floor(Math.random()*4)+' (kombinacija XXXX), max nastavljeno tveganje ima '+tv+'.');
-            }
-
-            // Kot v Delphiju (uThink.pas:564-574) - VEDNO vrni vsaj C_IGRA_TIP_3
+            if(this.mogoce_9_12(p,C.IGRA_TIP_12))return C.IGRA_TIP_12;
+            if(this.mogoce_9_12(p,C.IGRA_TIP_9))return C.IGRA_TIP_9;
+            if(this.mogoce_6(p))return C.IGRA_TIP_6;
             return C.IGRA_TIP_3;
         },
-        izberi_Kontra(p){const tv=gameData.nastavitve.igralec_tveganje[p];let hc=0;for(let k=0;k<8;k++){const c=gameData.karte_igralec[p][k];if(c!==C.KARTA_NULL){const t=utils.get_Tip_Karte(c);if(t===C.TIP_A||t===C.TIP_10||t===C.TIP_K)hc++}}return tv>=C.TVEGANJE_VISOKO&&hc>=5},
+        // Kontra: ali ima nasprotnik dovolj močne karte (v Delphiju ni bila narejena).
+        izberi_Kontra(p){
+            const tv=gameData.nastavitve.igralec_tveganje[p],igra=gameData.igra.tip_igre,roka=this.roka(p);
+            if(tv===0)return false;
+            if(igra===C.IGRA_TIP_9||igra===C.IGRA_TIP_12){
+                const naj=igra===C.IGRA_TIP_9?C.TIP_J:C.TIP_A;
+                return roka.filter(k=>utils.get_Tip_Karte(k)===naj).length>=Math.max(2,5-tv);
+            }
+            const adut=gameData.rufanje_izbrana_karta.barva;
+            let moc=0;
+            for(const k of roka){
+                const t=utils.get_Tip_Karte(k);
+                if(utils.get_Barva_Karte(k)===adut)moc+=2;
+                if(t===C.TIP_A)moc+=2;else if(t===C.TIP_10)moc+=1;
+            }
+            return moc>=11-tv+(roka.length-5);
+        },
+
+        /* ---------- rufanje ---------- */
+
+        // Vrne {barva, tip}; tip je izbran samo pri štirih igralcih.
         izberi_Adut(p){
-            // Vzemi samo prve 3 karte (kot v Delphi uRuf.Ruf)
-            const karte = [];
-            for(let k=0;k<3;k++){
-                const c = gameData.karte_igralec[p][k];
-                if(c !== C.KARTA_NULL) karte.push(c);
-            }
-            // Sortiraj po vrednosti
-            karte.sort((a,b) => a - b);
-
-            const stIgralcev = gameData.igra.stevilo_igralcev;
-            let outBarva = C.BARVA_NULL;
-            let outTip = C.TIP_NULL;
-
-            if(stIgralcev === 4 && karte.length >= 3){
-                const b0 = utils.get_Barva_Karte(karte[0]);
-                const b1 = utils.get_Barva_Karte(karte[1]);
-                const b2 = utils.get_Barva_Karte(karte[2]);
-
-                // Vse 3 enake barve
-                if(b0 === b1 && b1 === b2){
-                    outBarva = b0;
-                    outTip = this.get_Tip_MinKiGaNimaVBarvi(karte, outBarva);
+            const n=gameData.igra.stevilo_igralcev,B=utils.get_Barva_Karte,T=utils.get_Tip_Karte;
+            const karte=this.roka(p).slice(0,n===2?4:3).sort((x,y)=>x-y);
+            const po_barvah=[0,1,2,3].map(b=>karte.filter(k=>B(k)===b));
+            const najvec=Math.max(...po_barvah.map(x=>x.length));
+            const minKarta=ks=>ks.reduce((m,k)=>T(k)<T(m)?k:m);
+            if(n===4){
+                if(najvec>=2){
+                    const b=po_barvah.findIndex(x=>x.length===najvec);
+                    return {barva:b,tip:[0,1,2,3,4].find(t=>!karte.includes(utils.get_Karta_Id(b,t)))};
                 }
-                // 2 enaki barvi
-                else if(b0 === b1 || b1 === b2){
-                    outBarva = b1;
-                    outTip = this.get_Tip_MinKiGaNimaVBarvi(karte, outBarva);
-                }
-                // Vse 3 različne barve
-                else {
-                    const result = this.get_Tip_MinKiNiAs(karte);
-                    outBarva = result.barva;
-                    outTip = result.tip;
-                }
+                const brezAsa=karte.filter(k=>T(k)!==C.TIP_A);
+                return brezAsa.length?{barva:B(minKarta(brezAsa)),tip:C.TIP_A}:{barva:B(karte[0]),tip:C.TIP_10};
             }
-            // Fallback za manj kot 3 karte ali druge situacije
-            if(outBarva === C.BARVA_NULL && karte.length > 0){
-                outBarva = utils.get_Barva_Karte(karte[0]);
-                outTip = C.TIP_A;
+            const kandidati=[0,1,2,3].filter(b=>po_barvah[b].length===najvec);
+            let barva;
+            if(najvec===1)barva=B(minKarta(karte));
+            else if(kandidati.length===1)barva=kandidati[0];
+            else{
+                // dve barvi po dve karti: najprej par za klic, sicer močnejša barva
+                const par=kandidati.find(b=>this.get_Ali_Klice(p,b));
+                barva=par!==undefined?par:kandidati.reduce((m,b)=>{
+                    const x=po_barvah[b].map(T),y=po_barvah[m].map(T);
+                    return x[0]<y[0]||(x[0]===y[0]&&x[1]<y[1])?b:m;
+                });
             }
-
-            return {barva: outBarva, tip: outTip};
+            return {barva,tip:C.NULL};
         },
-        get_Tip_MinKiGaNimaVBarvi(karte, barva){
-            // Vrne minimalni tip ki ga nima v podani barvi
-            for(let t=0; t<=4; t++){
-                let imaTip = false;
-                for(let i=0; i<karte.length; i++){
-                    if(utils.get_Barva_Karte(karte[i]) === barva && utils.get_Tip_Karte(karte[i]) === t){
-                        imaTip = true;
-                        break;
-                    }
-                }
-                if(!imaTip) return t;
-            }
-            return C.TIP_A;
+        // Dve karti za talon: brez adutov, asov, desetic in parov za klic. Vrne [], če se ne splača.
+        zamenjaj_Talon(p){
+            const adut=gameData.rufanje_izbrana_karta.barva;
+            const slabe=this.roka(p).filter(k=>{
+                const b=utils.get_Barva_Karte(k),t=utils.get_Tip_Karte(k);
+                return b!==adut&&t>=C.TIP_K&&!(t!==C.TIP_J&&this.get_Ali_Klice(p,b));
+            }).sort((x,y)=>utils.get_Vrednost_Karte(x)-utils.get_Vrednost_Karte(y));
+            return slabe.length>=2?slabe.slice(0,2):[];
         },
-        get_Tip_MinKiNiAs(karte){
-            // Vrne barvo in tip minimalne karte ki ni As
-            let minPoz = -1;
-            let minTip = 99;
-            for(let i=0; i<karte.length; i++){
-                const t = utils.get_Tip_Karte(karte[i]);
-                if(t !== C.TIP_A && t < minTip){
-                    minPoz = i;
-                    minTip = t;
-                }
-            }
-            if(minPoz === -1){
-                return {barva: utils.get_Barva_Karte(karte[0]), tip: C.TIP_10};
-            }
-            return {barva: utils.get_Barva_Karte(karte[minPoz]), tip: C.TIP_A};
+
+        /* ---------- metanje kart ---------- */
+
+        // Koliko kart barve igralec že pozna (pobrane in v roki).
+        znanih_V_Barvi(p,b){
+            let n=this.roka(p).filter(k=>utils.get_Barva_Karte(k)===b).length;
+            for(let s=0;s<gameData.stihi.stevilo_stihov;s++)n+=gameData.stihi.stih[s].karte.filter(k=>k!==C.KARTA_NULL&&utils.get_Barva_Karte(k)===b).length;
+            return n;
         },
-        zamenjaj_Talon(p){const pc=[];for(let k=0;k<8;k++)if(gameData.karte_igralec[p][k]!==C.KARTA_NULL)pc.push({card:gameData.karte_igralec[p][k],value:utils.get_Vrednost_Karte(gameData.karte_igralec[p][k])});pc.sort((a,b)=>a.value-b.value);return pc.length>=2?[pc[0].card,pc[1].card]:[]},
-        vrzi_Karto(p){const gt=gameData.igra.tip_igre;if(gameData.igra.igralec_zacel_za_stih===p){for(let k=0;k<8;k++){const c=gameData.karte_igralec[p][k];if(c!==C.KARTA_NULL){const t=utils.get_Tip_Karte(c),b=utils.get_Barva_Karte(c);if((t===C.TIP_K||t===C.TIP_Q)&&this.get_Ali_Klice(p,b))return c}}let bc=C.NULL,bv=-1;for(let k=0;k<8;k++){const c=gameData.karte_igralec[p][k];if(c!==C.KARTA_NULL){const v=utils.get_Vrednost_Karte(c);if(v>bv){bv=v;bc=c}}}return bc}const pk=gameData.karte_miza[gameData.igra.igralec_zacel_za_stih],bk=utils.get_Barva_Karte(pk);if(gt===C.IGRA_TIP_3||gt===C.IGRA_TIP_6){const sc=this.get_Max_Karta_V_Barvi(p,bk);if(sc!==C.NULL)return sc;if(gameData.rufanje_izbrana_karta.barva!==C.NULL){const tc=this.get_Max_Karta_V_Barvi(p,gameData.rufanje_izbrana_karta.barva);if(tc!==C.NULL)return tc}}else if(gt===C.IGRA_TIP_9){const sc=this.get_Min_Karta_V_Barvi(p,bk);if(sc!==C.NULL)return sc}else if(gt===C.IGRA_TIP_12){const sc=this.get_Max_Karta_V_Barvi(p,bk);if(sc!==C.NULL)return sc}let lc=C.NULL,lv=999;for(let k=0;k<8;k++){const c=gameData.karte_igralec[p][k];if(c!==C.KARTA_NULL){const v=utils.get_Vrednost_Karte(c);if(v<lv){lv=v;lc=c}}}return lc}
+        klic_20(p){for(let b=0;b<4;b++)if(this.get_Ali_Klice(p,b))return utils.get_Karta_Id(b,C.TIP_K);return C.NULL},
+        zacne_3(p){
+            const g=gameData,a=g.rufanje_izbrana_karta.barva,stih=g.stihi.stevilo_stihov,stirje=g.igra.stevilo_igralcev===4;
+            const adut=t=>utils.get_Karta_Id(a,t);
+            if(stih===0&&this.ima(p,a,C.TIP_A))return [adut(C.TIP_A),'A v barvi aduta'];
+            if(stirje&&stih===1&&this.ima(p,a,C.TIP_10)){
+                const s=g.stihi.stih[0];
+                if(s.igralec_pobral===p&&s.igralec_zacel===p&&s.karte.includes(adut(C.TIP_A)))return [adut(C.TIP_10),'10 v barvi aduta, ker je A že zunaj'];
+            }
+            if(this.get_Ali_Klice(p,a))return [adut(C.TIP_K),'klic 40'];
+            if(stirje&&stih===0&&!this.ima(p,a,g.rufanje_izbrana_karta.tip)){
+                const m=this.get_Min_Karta_V_Barvi(p,a);
+                if(m!==C.NULL)return [m,'najmanjši adut, da prevzame soigralec'];
+            }
+            if(window.game.get_Tocke_Skupine_Teoreticno(p)+20>=66){
+                const m=this.get_Max_Karta_V_Barvi(p,a);
+                if(m!==C.NULL)return [m,'najmočnejši adut, manjka manj kot 20'];
+            }
+            const k20=this.klic_20(p);
+            if(k20!==C.NULL)return [k20,'klic 20'];
+            const asi=[0,1,2,3].filter(b=>this.ima(p,b,C.TIP_A)).sort((x,y)=>this.znanih_V_Barvi(p,x)-this.znanih_V_Barvi(p,y));
+            if(asi.length)return [utils.get_Karta_Id(asi[0],C.TIP_A),'A v barvi, ki je je malo zunaj'];
+            const brez=this.roka(p).filter(k=>utils.get_Barva_Karte(k)!==a).sort((x,y)=>utils.get_Tip_Karte(y)-utils.get_Tip_Karte(x)||this.znanih_V_Barvi(p,utils.get_Barva_Karte(x))-this.znanih_V_Barvi(p,utils.get_Barva_Karte(y)));
+            if(brez.length)return [brez[0],'najmanjša karta'];
+            return [this.get_Max_Karta_V_Barvi(p,a),'najmočnejši adut'];
+        },
+        zacne_6(p){
+            const a=gameData.rufanje_izbrana_karta.barva,adut=t=>utils.get_Karta_Id(a,t);
+            if(this.ima(p,a,C.TIP_A))return [adut(C.TIP_A),'A v barvi aduta'];
+            if(gameData.stihi.stevilo_stihov===1&&this.ima(p,a,C.TIP_10))return [adut(C.TIP_10),'10 v barvi aduta'];
+            if(this.get_Ali_Klice(p,a))return [adut(C.TIP_K),'klic 40'];
+            if(window.game.get_Tocke_Skupine_Teoreticno(p)+20>=66){const k=this.klic_20(p);if(k!==C.NULL)return [k,'klic 20']}
+            if(gameData.igra.stevilo_igralcev<=3){const m=this.get_Max_Karta_V_Barvi(p,a);if(m!==C.NULL)return [m,'najmočnejši adut']}
+            const naj=this.roka(p).sort((x,y)=>utils.get_Tip_Karte(x)-utils.get_Tip_Karte(y))[0];
+            return [naj,'najmočnejša karta'];
+        },
+        // Igri 9 in 12: moč karte 0 = najmočnejša (pri 9 je to J, pri 12 A).
+        moc(k,igra){const t=utils.get_Tip_Karte(k);return igra===C.IGRA_TIP_9?4-t:t},
+        zacne_9_12(p,igra){
+            const znane=this.znane_Karte(p,true),kand=[];
+            for(let b=0;b<4;b++){
+                const v=this.roka(p).filter(k=>utils.get_Barva_Karte(k)===b).sort((x,y)=>this.moc(x,igra)-this.moc(y,igra));
+                if(v.length)kand.push({k:v[0],t:this.tveganje_Barve(znane,b,igra),m:this.moc(v[0],igra)});
+            }
+            const varna=kand.find(x=>x.t===0);
+            if(varna)return [varna.k,'varna barva'];
+            const razred=x=>x.m<=1?x.m:2;
+            kand.sort((x,y)=>razred(x)-razred(y)||x.t-y.t);
+            return [kand[0].k,'barva z najmanjšim tveganjem'];
+        },
+        // Ali igralec p ve, da je q njegov soigralec.
+        soigralec(p,q){
+            const g=gameData.igra,sk=g.igralec_je_v_skupini,r=gameData.rufanje_izbrana_karta;
+            if(p===q)return false;
+            if(sk[p]!==C.SKUPINA_NULL)return sk[p]===sk[q];
+            return q===g.igralec_rufa&&this.ima(p,r.barva,r.tip); // sam ima rufano karto
+        },
+        na_Karte_3(p){
+            const vodi=rules.kdo_Vodi(),naj=gameData.karte_miza[vodi];
+            const sme=this.roka(p).filter(k=>rules.met_Karte_Dovoljen(k,p));
+            const zmaga=sme.filter(k=>rules.premaga(k,naj));
+            if(zmaga.length)return [zmaga.reduce((m,k)=>utils.get_Tip_Karte(k)<utils.get_Tip_Karte(m)?k:m),'najmočnejša karta, premaga vse na mizi'];
+            // štiha ne more dobiti
+            const v=sme.sort((x,y)=>utils.get_Vrednost_Karte(x)-utils.get_Vrednost_Karte(y));
+            const zadnji=gameData.igra.igralec_igra.every((igra,i)=>!igra||i===p||gameData.karte_miza[i]!==C.KARTA_NULL);
+            if(zadnji&&this.soigralec(p,vodi))return [v[v.length-1],'največ pik, ker štih dobi soigralec'];
+            // najmanj vredna, pare za klic prihrani
+            const par=c=>[C.TIP_K,C.TIP_Q].includes(utils.get_Tip_Karte(c))&&this.get_Ali_Klice(p,utils.get_Barva_Karte(c));
+            const brezPara=v.find(c=>utils.get_Vrednost_Karte(c)<=4&&!par(c));
+            return [brezPara!==undefined?brezPara:v[0],'najmanj vredna, ker štiha ne more dobiti'];
+        },
+        na_Karte_9_12(p,igra){
+            const B=utils.get_Barva_Karte,M=k=>this.moc(k,igra),prva=gameData.karte_miza[gameData.igra.igralec_zacel_za_stih];
+            const sibka=ks=>ks.reduce((m,k)=>M(k)>M(m)?k:m),mocna=ks=>ks.reduce((m,k)=>M(k)<M(m)?k:m);
+            const roka=this.roka(p),barva=b=>roka.filter(k=>B(k)===b);
+            const v=barva(B(prva));
+            if(v.length)return M(mocna(v))<M(prva)?[mocna(v),'premaga izzivalca']:[sibka(v),'najšibkejša v zahtevani barvi'];
+            const odigrane=[];
+            for(let s=0;s<gameData.stihi.stevilo_stihov;s++)odigrane.push(...gameData.stihi.stih[s].karte);
+            // najšibkejša karta, če je v barvi sama ali le z drugo najšibkejšo
+            let k=roka.find(c=>M(c)===4&&barva(B(c)).every(d=>M(d)>=3));
+            if(k!==undefined)return [k,'odvrže najšibkejšo'];
+            k=roka.find(c=>M(c)===3&&barva(B(c)).length===1&&odigrane.some(d=>d!==C.KARTA_NULL&&B(d)===B(c)&&M(d)===4));
+            if(k!==undefined)return [k,'odvrže šibko, ker je najšibkejša že zunaj'];
+            const barve=[0,1,2,3].map(barva);
+            let s=barve.find(x=>x.length>=3);
+            if(s)return [sibka(s),'odvrže iz najdaljše barve'];
+            s=barve.find(x=>x.length===2&&x.some(c=>M(c)===0));
+            if(s)return [sibka(s),'odvrže ob najmočnejši karti'];
+            // karta, ki je bila od začetka edina v svoji barvi
+            const svoje=[];
+            for(let i=0;i<gameData.stihi.stevilo_stihov;i++){const c=gameData.stihi.stih[i].karte[p];if(c!==C.KARTA_NULL)svoje.push(c)}
+            const edine=roka.filter(c=>[...roka,...svoje].filter(d=>B(d)===B(c)).length===1);
+            if(edine.length)return [sibka(edine),'odvrže edino v barvi'];
+            const par=barve.findIndex(x=>x.length===2),ostale=roka.filter(c=>B(c)!==par);
+            return [sibka(ostale.length?ostale:roka),'odvrže najšibkejšo'];
+        },
+        vrzi_Karto(p){
+            const igra=gameData.igra.tip_igre,zacne=gameData.igra.igralec_zacel_za_stih===p,sam=igra===C.IGRA_TIP_9||igra===C.IGRA_TIP_12;
+            const [k,zakaj]=zacne
+                ?(sam?this.zacne_9_12(p,igra):igra===C.IGRA_TIP_6?this.zacne_6(p):this.zacne_3(p))
+                :(sam?this.na_Karte_9_12(p,igra):this.na_Karte_3(p));
+            this.log('Igralec '+p+' bo vrgel '+utils.get_Opis_Karte(k)+' ('+zakaj+').');
+            return k;
+        }
     };
+
+    // Ali igralec spada v skupino, ki je rufala (šnop'c lahko napove samo ta).
+    function lahko_Napove_6(p){
+        const g=gameData.igra,r=gameData.rufanje_izbrana_karta;
+        return p===g.igralec_rufa||(g.stevilo_igralcev===4&&gameData.karte_igralec[p].includes(utils.get_Karta_Id(r.barva,r.tip)));
+    }
 
     // Rules
     const rules = {
-        met_Karte_Dovoljen(pk){let ok=true;if(gameData.igra.igralec_zacel_za_stih!==0){const pk1=gameData.karte_miza[gameData.igra.igralec_zacel_za_stih];let lnm=pk1;for(let is=gameData.igra.igralec_zacel_za_stih+1;is<gameData.igra.igralec_zacel_za_stih+4;is++){const i=is%4;if(gameData.karte_miza[i]!==C.NULL){const bn=utils.get_Barva_Karte(lnm),bi=utils.get_Barva_Karte(gameData.karte_miza[i]),tn=utils.get_Tip_Karte(lnm),ti=utils.get_Tip_Karte(gameData.karte_miza[i]);if(bn===bi){if(tn>ti)lnm=gameData.karte_miza[i]}else if(bi===gameData.rufanje_izbrana_karta.barva)lnm=gameData.karte_miza[i]}}if(gameData.igra.tip_igre===C.IGRA_TIP_3||gameData.igra.tip_igre===C.IGRA_TIP_6){const bk=utils.get_Barva_Karte(pk),tk=utils.get_Tip_Karte(pk),b1=utils.get_Barva_Karte(pk1),bn=utils.get_Barva_Karte(lnm);if(bk===b1){if(b1===bn){const mx=ai.get_Max_Karta_V_Barvi(0,bk);if(mx!==C.NULL){const tm=utils.get_Tip_Karte(mx),tn=utils.get_Tip_Karte(lnm);if(tk>tn&&tm<tn)ok=false}}}else{if(ai.get_Max_Karta_V_Barvi(0,b1)!==C.NULL)ok=false;else{if(bk===gameData.rufanje_izbrana_karta.barva){if(bk===bn){const mx=ai.get_Max_Karta_V_Barvi(0,bk);if(mx!==C.NULL){const tm=utils.get_Tip_Karte(mx),tn=utils.get_Tip_Karte(lnm);if(tk>tn&&tm<tn)ok=false}}}else{if(ai.get_Max_Karta_V_Barvi(0,gameData.rufanje_izbrana_karta.barva)!==C.NULL)ok=false}}}}else if(gameData.igra.tip_igre===C.IGRA_TIP_9||gameData.igra.tip_igre===C.IGRA_TIP_12){const b1=utils.get_Barva_Karte(pk1),bk=utils.get_Barva_Karte(pk);if(b1!==bk)if(ai.get_Min_Karta_V_Barvi(0,b1)!==C.NULL)ok=false}}return ok}
+        // Kdo ima ta trenutek najmočnejšo karto na mizi (igri 3 in 6).
+        kdo_Vodi(){
+            const g=gameData.igra,miza=gameData.karte_miza;
+            let w=g.igralec_zacel_za_stih;
+            for(let n=1;n<4;n++){
+                const i=(g.igralec_zacel_za_stih+n)%4;
+                if(miza[i]!==C.KARTA_NULL&&this.premaga(miza[i],miza[w]))w=i;
+            }
+            return w;
+        },
+        premaga(k,naj){
+            const b=utils.get_Barva_Karte(k);
+            return b===utils.get_Barva_Karte(naj)?utils.get_Tip_Karte(k)<utils.get_Tip_Karte(naj):b===gameData.rufanje_izbrana_karta.barva;
+        },
+        // Ali igralec p sme vreči karto k (barva, nato adut; iti je treba čez, če se da).
+        met_Karte_Dovoljen(k,p=0){
+            const g=gameData.igra,adut=gameData.rufanje_izbrana_karta.barva;
+            if(g.igralec_zacel_za_stih===p)return true;
+            const b=utils.get_Barva_Karte(k),b1=utils.get_Barva_Karte(gameData.karte_miza[g.igralec_zacel_za_stih]);
+            const ima=x=>ai.get_Max_Karta_V_Barvi(p,x)!==C.NULL;
+            if(b!==b1&&ima(b1))return false;
+            if(g.tip_igre===C.IGRA_TIP_9||g.tip_igre===C.IGRA_TIP_12)return true;
+            if(b!==b1&&b!==adut)return !ima(adut);
+            const naj=gameData.karte_miza[this.kdo_Vodi()];
+            return !(b===utils.get_Barva_Karte(naj)&&!this.premaga(k,naj)&&this.premaga(ai.get_Max_Karta_V_Barvi(p,b),naj));
+        }
     };
 
     // Main Game
@@ -969,6 +1132,8 @@
         constructor() {
             this.selectedCards = [];
             this.gameSpeed = 1000;
+            this.tek = 0;          // številka teka igre; stari časovniki po koncu ne delajo več
+            this.izbiraKart = 0;   // koliko kart lahko igralec 0 trenutno izbere
             this.init();
         }
         init() {
@@ -978,6 +1143,10 @@
             this.trumpModal = document.getElementById('trumpModal');
             this.kontraModal = document.getElementById('kontraModal');
             this.talonModal = document.getElementById('talonModal');
+            const tveganje = document.getElementById('selectTveganje');
+            const nastaviTveganje = () => gameData.nastavitve.igralec_tveganje.fill(parseInt(tveganje.value));
+            tveganje.addEventListener('change', nastaviTveganje);
+            nastaviTveganje();
             this.aboutModal = document.getElementById('aboutModal');
             this.helpModal = document.getElementById('helpModal');
             this.winOverlay = document.getElementById('winOverlay');
@@ -1022,8 +1191,9 @@
             document.getElementById('btnKontra').addEventListener('click',()=>this.handleKontra(true));
             document.getElementById('btnNoKontra').addEventListener('click',()=>this.handleKontra(false));
             document.getElementById('btnConfirmTalon').addEventListener('click',()=>this.confirmTalonExchange());
+            document.getElementById('btnBrezTalona').addEventListener('click',()=>this.koncajTalon([]));
             document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',e=>e.target.closest('.modal').classList.remove('active')));
-            document.getElementById('btnNextGame').addEventListener('click',()=>{this.winOverlay.classList.remove('active');this.novaIgra()});
+            document.getElementById('btnNextGame').addEventListener('click',()=>{this.winOverlay.classList.remove('active');this.naslednjaIgra()});
             this.updateStatus('Klikni "Nova igra" za začetek');
             this.log_Welcome();
         }
@@ -1065,22 +1235,75 @@
             // Context is now ignored - logging happens automatically in status setter
             gameData.igra.status = newStatus;
         }
-        novaIgra() {
-            this.playSound('soundMesanje');
-            // Disable/enable buttons
-            document.getElementById('btnNovaIgra').disabled = true;
-            document.getElementById('btnNovaTurneja').disabled = true;
-            document.getElementById('btnZacetek').disabled = true;
-            document.getElementById('btnKonec').disabled = false;
-            // Disable player and start selection
-            document.getElementById('chkIgralec1').disabled = true;
-            document.getElementById('chkIgralec2').disabled = true;
-            document.getElementById('chkIgralec3').disabled = true;
-            document.querySelectorAll('input[name="startPlayer"]').forEach(r => r.disabled = true);
-            for(let i=0;i<4;i++){for(let k=0;k<8;k++)gameData.karte_igralec[i][k]=C.KARTA_NULL;gameData.igra.igralec_igra[i]=true;gameData.igra.igralec_izbral_igro[i]=false;gameData.igra.igralec_izbral_kontra[i]=false;gameData.igra.igralec_je_v_skupini[i]=C.SKUPINA_NULL;gameData.stihi.tocke_klici_igralec[i]=0;gameData.stihi.tocke_stihov_igralec[i]=0;gameData.stihi.tocke_skupaj_igralec[i]=0}for(let k=0;k<4;k++)gameData.karte_talon[k]=C.KARTA_NULL;for(let i=0;i<8;i++){for(let k=0;k<20;k++)gameData.stihi.stih[i].karte[k]=C.KARTA_NULL;gameData.stihi.stih[i].igralec_zacel=C.NULL;gameData.stihi.stih[i].igralec_pobral=C.NULL;gameData.stihi.stih[i].vrednost_stiha=C.NULL}gameData.stihi.stevilo_stihov=0;
-            gameData.igra.stevilo_igralcev=4;gameData.igra.tip_igre=C.NULL;gameData.igra.tip_igre_kontra=false;gameData.igra.info_talon_zamenjan=false;gameData.igra.info_adut_zunaj=false;
+        // Izvede funkcijo po času ms, a le, če se medtem igra ni končala.
+        pozneje(f,ms){const t=this.tek;setTimeout(()=>{if(t===this.tek)f()},ms)}
+        pocakaj(ms){return new Promise(r=>setTimeout(r,ms))}
+        obkljukani_Igralci(){return [0,1,2,3].map(i=>document.getElementById('chkIgralec'+i).checked)}
+        // Določi, kdo igra in kdo začne. Vrne false, če nastavitve niso dobre.
+        doloci_Igralce(){
+            const g=gameData.igra,t=gameData.turneja,obkljukani=this.obkljukani_Igralci();
+            const nova_turneja=!t.ena_igra&&gameData.tocke_turneje.tocke_igre.length===0;
+            if(t.ena_igra||nova_turneja){
+                const igrajo=[0,1,2,3].filter(i=>obkljukani[i]);
+                if(igrajo.length<2){alert('Minimalno število igralcev je 2.');return false}
+                const izbran=document.querySelector('input[name="startPlayer"]:checked').value;
+                const zacel=izbran==='rnd'?igrajo[Math.floor(Math.random()*igrajo.length)]:parseInt(izbran);
+                if(!obkljukani[zacel]){alert('Igralec, ki je določen, da bo začel, ne igra.');return false}
+                if(nova_turneja)for(let i=0;i<4;i++)t.igralec_na_turneji[i]=t.igralec_se_igra[i]=obkljukani[i];
+                t.igralec_zacel_trentno_igro=zacel;
+            }
+            const igra=t.ena_igra?obkljukani:t.igralec_se_igra;
+            for(let i=0;i<4;i++)g.igralec_igra[i]=igra[i];
+            g.stevilo_igralcev=igra.filter(x=>x).length;
+            g.igralec_rufa=g.igralec_na_potezi=t.igralec_zacel_trentno_igro;
+            return true;
+        }
+        // Pobriše vse, kar pripada eni igri (tudi z zaslona).
+        pocisti_Igro(){
+            const g=gameData.igra,st=gameData.stihi;
+            for(let i=0;i<4;i++){
+                gameData.karte_igralec[i].fill(C.KARTA_NULL);
+                g.igralec_vrgel_karto[i]=g.igralec_izbral_igro[i]=g.igralec_izbral_kontra[i]=false;
+                g.igralec_je_v_skupini[i]=C.SKUPINA_NULL;
+                st.tocke_klici_igralec[i]=st.tocke_stihov_igralec[i]=st.tocke_skupaj_igralec[i]=0;
+            }
+            gameData.karte_miza.fill(C.KARTA_NULL);
+            gameData.karte_talon.fill(C.KARTA_NULL);
+            for(const stih of st.stih){stih.karte.fill(C.KARTA_NULL);stih.igralec_zacel=stih.igralec_pobral=stih.vrednost_stiha=C.NULL}
+            st.stevilo_stihov=0;
+            gameData.rufanje_izbrana_karta.barva=gameData.rufanje_izbrana_karta.tip=C.NULL;
+            g.tip_igre=g.tip_igre_predlagal=C.NULL;
+            g.tip_igre_kontra=g.info_talon_zamenjan=g.info_adut_zunaj=false;
+            this.izbiraKart=0;
+            for(const id of ['gameTypeSelection','trumpSelectionOverlay','kontraModal','talonModal','koncajIgroOverlay','winOverlay'])document.getElementById(id).classList.remove('active');
+            document.getElementById('adutDisplay').textContent='';
+            document.getElementById('gameTypeDisplay').textContent='';
+            this.hidePuscice();
+            for(let i=0;i<4;i++)this.hidePlayerIndicator(i);
+            this.updateDisplay();
+            this.updateScoreTable();
             this.Slike_Igralcev_Refresh();
             this.Stihi_Slike_Refresh();
+        }
+        // Med igro je izbira igralcev in začetka zaklenjena.
+        gradniki_Igra(igramo){
+            for(const id of ['btnNovaIgra','btnNovaTurneja','btnZacetek','chkIgralec1','chkIgralec2','chkIgralec3'])document.getElementById(id).disabled=igramo;
+            document.getElementById('btnKonec').disabled=!igramo;
+            document.querySelectorAll('input[name="startPlayer"]').forEach(r=>r.disabled=igramo);
+        }
+        naslednjaIgra(){
+            if(gameData.turneja.ena_igra||gameData.turneja.stevilo_igralcev_trenutno>=2){this.novaIgra();return}
+            this.tek++;
+            this.pocisti_Igro();
+            this.gradniki_Igra(false);
+            this.setGameStatus(C.IGRA_STATUS_TURNEJA_KONCANA);
+        }
+        novaIgra() {
+            if(!this.doloci_Igralce())return;
+            const tek=++this.tek,konec=()=>tek!==this.tek;
+            this.gradniki_Igra(true);
+            this.pocisti_Igro();
+            for(let i=0;i<4;i++)document.getElementById('area-p'+i).classList.toggle('ne-igra',!gameData.igra.igralec_igra[i]);
 
             // START -> KARTE_PREMESANE
             this.setGameStatus(C.IGRA_STATUS_START,'Nova igra - začetek');
@@ -1088,6 +1311,7 @@
             // Async sequence za zvoke in akcije
             (async () => {
                 await this.playSound('soundMesanje'); // Kot v Delphiju uBoard.pas:981
+                if(konec())return;
                 utils.mixer_Premesaj_Karte(gameData.karte_set);
                 this.setGameStatus(C.IGRA_STATUS_KARTE_PREMESANE,'Karte premešane');
                 this.log_Add(C_LOG_NORMAL,'Mešanje kart... Karte so premešane.');
@@ -1110,15 +1334,8 @@
                 await new Promise(resolve => setTimeout(resolve, 500));
 
                 // KARTE_PREMESANE -> KATRE_PRED_DELITVIJO
-                const startPlayerSetting = document.querySelector('input[name="startPlayer"]:checked').value;
-                let zacel;
-                if(startPlayerSetting === 'rnd'){
-                    zacel = Math.floor(Math.random()*4);
-                } else {
-                    zacel = parseInt(startPlayerSetting);
-                }
-                gameData.igra.igralec_na_potezi=zacel;
-                gameData.igra.igralec_rufa=zacel;
+                if(konec())return;
+                const zacel = gameData.igra.igralec_rufa;
                 this.log_Add(C_LOG_INFO,'Igro začne '+utils.get_Igralec_Ime(zacel,C.MALA_ZACETNICA)+'.');
                 await this.playSound('soundZacel'+zacel);
                 this.setGameStatus(C.IGRA_STATUS_KATRE_PRED_DELITVIJO,'Pred delitvijo kart');
@@ -1126,7 +1343,9 @@
                 await new Promise(resolve => setTimeout(resolve, 500));
 
                 // KATRE_PRED_DELITVIJO -> KARTE_RAZDELJENE_DEL_1
+                if(konec())return;
                 await this.playSound('soundMet'); // Kot v Delphiju uBoard.pas:1029
+                if(konec())return;
                 this.razdeli_Karte_Del1();
                 this.setGameStatus(C.IGRA_STATUS_KARTE_RAZDELJENE_DEL_1,'Prvi del kart razdeljen');
                 this.updateDisplay();
@@ -1138,62 +1357,77 @@
             })();
         }
         novaTurneja(){
-            gameData.turneja.ena_igra=false;
-            gameData.tocke_turneje.stevilo_iger=0;
-            const maxTocke = parseInt(document.getElementById('turnejaMaxTocke').value) || 25;
-            gameData.tocke_turneje.max_stevilo_tock=maxTocke;
-            for(let i=0;i<4;i++){gameData.turneja.igralec_tocke[i]=0;gameData.turneja.igralec_na_turneji[i]=true;gameData.turneja.igralec_se_igra[i]=true}
+            const t=gameData.turneja;
+            t.ena_igra=false;
+            gameData.tocke_turneje.tocke_igre=[];
+            gameData.tocke_turneje.max_stevilo_tock=parseInt(document.getElementById('turnejaMaxTocke').value)||25;
+            t.igralec_tocke.fill(0);
+            t.stevilo_igralcev_trenutno=this.obkljukani_Igralci().filter(x=>x).length;
             document.getElementById('radioTurneja').checked = true;
             this.novaIgra();
+            this.updateTournamentTable();
+        }
+        // Točke igre pripiše zmagovalcem; kdor doseže mejo, zapusti turnejo (Delphi: Board_Obdelaj_Igro).
+        // Vrne besedilo za okno z rezultatom.
+        obdelaj_Turnejo(zmagovalci,tocke){
+            const t=gameData.turneja,tt=gameData.tocke_turneje,g=gameData.igra,ime=i=>gameData.nastavitve.igralec_ime[i];
+            tt.tocke_igre.push([0,1,2,3].map(i=>zmagovalci.includes(i)?tocke:0));
+            for(const i of zmagovalci)t.igralec_tocke[i]+=tocke;
+
+            const finale=t.stevilo_igralcev_trenutno===2; // zadnja dva odigrata eno igro za vse
+            const izstopili=[0,1,2,3].filter(i=>t.igralec_se_igra[i]&&(t.igralec_tocke[i]>=tt.max_stevilo_tock||(finale&&zmagovalci.includes(i))));
+            for(const i of izstopili){
+                t.igralec_se_igra[i]=false;
+                this.log_Add(C_LOG_INFO,utils.get_Igralec_Ime(i,C.VELIKA_ZACETNICA)+' zapusti turnejo kot zmagovalec.');
+            }
+            t.stevilo_igralcev_trenutno-=izstopili.length;
+
+            // naslednjo igro začne naslednji; če je z igro 9 ali 12 uspel kdo drug, še enkrat rufa isti
+            let zacel=t.igralec_zacel_trentno_igro;
+            const uspelDrug=this.igra_Brez_Aduta()&&g.igralec_rufa!==g.tip_igre_predlagal&&zmagovalci.includes(g.tip_igre_predlagal);
+            if(!uspelDrug)zacel=(zacel+1)%4;
+            while(!t.igralec_se_igra[zacel])zacel=(zacel+1)%4;
+            t.igralec_zacel_trentno_igro=zacel;
+
+            let sporocilo=[0,1,2,3].filter(i=>t.igralec_na_turneji[i]).map(i=>ime(i)+' '+t.igralec_tocke[i]).join(' · ')+'.';
+            if(izstopili.length)sporocilo+=' Turnejo kot zmagovalec zapusti: '+izstopili.map(ime).join(', ')+'.';
+            if(t.stevilo_igralcev_trenutno<2){
+                const bunka=t.igralec_se_igra.indexOf(true);
+                sporocilo+=' Turneja je končana, bunko dobi '+ime(bunka)+'.';
+                this.log_Add(C_LOG_INFO,'Turneja je končana. Bunko dobi '+utils.get_Igralec_Ime(bunka,C.MALA_ZACETNICA)+'.');
+            }
+            this.updateTournamentTable();
+            return sporocilo;
+        }
+        // '+' je zapustil turnejo kot zmagovalec, '•' je dobil bunko.
+        mesto_Igralca(i){
+            const t=gameData.turneja;
+            if(t.ena_igra||!t.igralec_na_turneji[i])return '-';
+            if(!t.igralec_se_igra[i])return '+';
+            if(t.stevilo_igralcev_trenutno===1)return '•';
+            if(t.igralec_tocke.every(x=>x===0))return '-';
+            return String(1+t.igralec_tocke.filter(x=>x>t.igralec_tocke[i]).length);
+        }
+        updateTournamentTable(){
+            const t=gameData.turneja,igre=gameData.tocke_turneje.tocke_igre,vrstice=document.getElementById('tournamentScoreTable').rows;
+            const od=Math.max(0,igre.length-vrstice.length); // zadnjih deset iger
+            for(let v=0;v<vrstice.length;v++){
+                const igra=igre[od+v],celice=vrstice[v].cells;
+                celice[0].textContent=igra?(od+v+1)+'.':'';
+                for(let i=0;i<4;i++)celice[i+1].textContent=igra&&t.igralec_na_turneji[i]?(igra[i]||'-'):'';
+            }
+            for(let i=0;i<4;i++)document.getElementById('avatar-tournament-'+i).classList.toggle('ne-igra',!t.ena_igra&&!t.igralec_se_igra[i]);
+            this.updateScoreTable();
         }
         koncajIgro(){
             // Prikaži overlay za potrditev
             document.getElementById('koncajIgroOverlay').classList.add('active');
         }
         potrdiKonecIgre(){
-            document.getElementById('koncajIgroOverlay').classList.remove('active');
-
-            // Skrij vse modale in overlay-e
-            this.gameTypeModal.classList.remove('active');
-            this.trumpModal.classList.remove('active');
-            this.kontraModal.classList.remove('active');
-            this.winOverlay.classList.remove('active');
-            document.getElementById('trumpSelectionOverlay').classList.remove('active');
-            const gameTypeSelection = document.querySelector('.game-type-selection');
-            if(gameTypeSelection) gameTypeSelection.classList.remove('active');
-
+            this.tek++; // ustavi vse, kar je še na čakanju
             this.log_Add(C_LOG_INFO,'Igra je končana.');
-
-            // Počisti karte igralcev
-            for(let i=0;i<4;i++){
-                for(let k=0;k<8;k++) gameData.karte_igralec[i][k]=C.KARTA_NULL;
-            }
-            // Počisti karte na mizi
-            for(let i=0;i<4;i++) gameData.karte_miza[i]=C.KARTA_NULL;
-            // Počisti talon
-            for(let i=0;i<4;i++) gameData.karte_talon[i]=C.KARTA_NULL;
-            // Počisti štihe
-            for(let i=0;i<8;i++){
-                for(let k=0;k<20;k++) gameData.stihi.stih[i].karte[k]=C.KARTA_NULL;
-                gameData.stihi.stih[i].igralec_zacel=C.NULL;
-                gameData.stihi.stih[i].igralec_pobral=C.NULL;
-                gameData.stihi.stih[i].vrednost_stiha=C.NULL;
-            }
-            gameData.stihi.stevilo_stihov=0;
-
-            // Osveži prikaz
-            this.updateDisplay();
-
-            // Enable/disable buttons
-            document.getElementById('btnNovaIgra').disabled = false;
-            document.getElementById('btnNovaTurneja').disabled = false;
-            document.getElementById('btnZacetek').disabled = false;
-            document.getElementById('btnKonec').disabled = true;
-            // Enable player and start selection
-            document.getElementById('chkIgralec1').disabled = false;
-            document.getElementById('chkIgralec2').disabled = false;
-            document.getElementById('chkIgralec3').disabled = false;
-            document.querySelectorAll('input[name="startPlayer"]').forEach(r => r.disabled = false);
+            this.pocisti_Igro();
+            this.gradniki_Igra(false);
             this.setGameStatus(C.IGRA_STATUS_TURNEJA_KONCANA,'Konec igre - ročno končano');
         }
         prekličiKonecIgre(){
@@ -1313,10 +1547,13 @@
                 sel.querySelectorAll('.btn-game-type').forEach(btn=>{
                     if(btn.dataset.type===suggested.toString())btn.classList.add('suggested');
                     else btn.classList.remove('suggested');
+                    const lahko=btn.dataset.type!=='6'||lahko_Napove_6(0);
+                    btn.disabled=!lahko;
+                    btn.title=lahko?utils.get_Opis_Igre(parseInt(btn.dataset.type)):'Šnop\'c lahko napove le skupina, ki je rufala';
                 });
             }else{
                 // V Delphiju ni DEBUG sporočila "izbira igro..."
-                setTimeout(()=>this.handleGameTypeSelection(ai.izberi_Igro(p)),this.gameSpeed);
+                this.pozneje(()=>this.handleGameTypeSelection(ai.izberi_Igro(p)),this.gameSpeed);
             }
         }
         handleGameTypeSelection(t){
@@ -1359,7 +1596,7 @@
             }
 
             // Počakaj malo, potem nadaljuj z naslednjim
-            setTimeout(() => this.askForGameType(gameData.igra.igralec_na_potezi), 500);
+            this.pozneje(() => this.askForGameType(gameData.igra.igralec_na_potezi), 500);
         }
         finishGameTypeSelection(){
             // Igra je izbrana, določi kdo začne igrati
@@ -1373,6 +1610,7 @@
                 gameData.igra.igralec_na_potezi = predlagal;
                 gameData.rufanje_izbrana_karta.barva = C.NULL;
                 gameData.rufanje_izbrana_karta.tip = C.NULL;
+                document.getElementById('adutDisplay').textContent = '';
                 this.log_Add(C_LOG_INFO,'Igro začne '+utils.get_Igralec_Ime(predlagal,C.MALA_ZACETNICA)+'.');
             }else{
                 // Igre 3 in 6: začne tisti ki je rufal
@@ -1380,34 +1618,118 @@
                 this.log_Add(C_LOG_INFO,'Igro začne '+utils.get_Igralec_Ime(zacel,C.MALA_ZACETNICA)+'.');
             }
 
-            // Async sequence za zvoke
+            const tek=this.tek,konec=()=>tek!==this.tek;
             (async () => {
                 // Predvajaj zvok za tip igre (kot v Delphiju uBoard.pas:1284-1287)
-                if(igra === C.IGRA_TIP_3) await this.playSound('soundIgra03');
-                if(igra === C.IGRA_TIP_6) await this.playSound('soundIgra06');
-                if(igra === C.IGRA_TIP_9) await this.playSound('soundIgra09');
-                if(igra === C.IGRA_TIP_12) await this.playSound('soundIgra12');
+                await this.playSound('soundIgra'+String(igra).padStart(2,'0'));
+                if(konec())return;
 
                 // IZBIRANJE_IGRE → IZBIRANJE_KONTRA
                 this.setGameStatus(C.IGRA_STATUS_IZBIRANJE_KONTRA,'Izbiranje kontra');
-
-                await new Promise(resolve => setTimeout(resolve, 500));
+                await this.izberi_Kontra(konec);
+                if(konec())return;
 
                 // IZBIRANJE_KONTRA → IGRA_SE_LAHKO_ZACNE
                 this.setGameStatus(C.IGRA_STATUS_IGRA_SE_LAHKO_ZACNE,'Igra se lahko začne');
+                await this.izberi_Talon(konec);
+                if(konec())return;
 
                 // Napoved, kdo bo začel (kot v Delphiju uBoard.pas:1326-1329)
                 await this.playSound('soundZacel' + gameData.igra.igralec_na_potezi);
-
-                await new Promise(resolve => setTimeout(resolve, 500));
+                await this.pocakaj(500);
+                if(konec())return;
 
                 // IGRA_SE_LAHKO_ZACNE → IGRA
                 this.startPlayingPhase();
             })();
         }
-        askForKontra(p){if(p===gameData.igra.tip_igre_predlagal){this.startTrumpSelection();return}if(p===0)this.kontraModal.classList.add('active');else setTimeout(()=>this.handleKontra(ai.izberi_Kontra(p)),this.gameSpeed)}
-        handleKontra(k){this.kontraModal.classList.remove('active');const cp=gameData.igra.igralec_na_potezi;gameData.igra.igralec_izbral_kontra[cp]=true;if(k){gameData.igra.tip_igre_kontra=true;this.log_Add(C_LOG_NORMAL,utils.get_Igralec_Ime(cp,C.VELIKA_ZACETNICA)+' reče KONTRA!')}else this.log_Add(C_LOG_NORMAL,utils.get_Igralec_Ime(cp,C.VELIKA_ZACETNICA)+' ne gre kontra.');utils.set_Na_Potezi_Naslednji_Igralec();this.askForKontra(gameData.igra.igralec_na_potezi)}
-        startTrumpSelection(){this.setGameStatus(C.IGRA_STATUS_ADUT_CAKAMO_IZBIRO,'Start trump selection');gameData.igra.igralec_na_potezi=gameData.igra.igralec_rufa;if(gameData.igra.tip_igre===C.IGRA_TIP_3||gameData.igra.tip_igre===C.IGRA_TIP_6)this.askForTrump(gameData.igra.igralec_rufa);else{gameData.rufanje_izbrana_karta.barva=C.NULL;gameData.rufanje_izbrana_karta.tip=C.NULL;this.startTalonExchange()}}
+        // Nasprotniki skupine, ki igra, lahko po vrsti rečejo kontra (točke štejejo dvojno).
+        async izberi_Kontra(konec){
+            const g=gameData.igra,r=gameData.rufanje_izbrana_karta;
+            const sam=this.igra_Brez_Aduta(),glavni=sam?g.tip_igre_predlagal:g.igralec_rufa;
+            for(let n=1;n<4;n++){
+                const p=(glavni+n)%4;
+                if(!g.igralec_igra[p])continue;
+                // soigralec (ima rufano karto) svoje skupine ne kontrira
+                const soigralec=!sam&&g.stevilo_igralcev===4&&ai.ima(p,r.barva,r.tip);
+                let kontra=false;
+                if(p===0&&!soigralec){
+                    document.getElementById('kontraNaslov').textContent=utils.get_Opis_Igre(g.tip_igre)+' – kontra?';
+                    this.kontraModal.classList.add('active');
+                    kontra=await new Promise(odgovor=>this.odgovorKontra=odgovor);
+                }else{
+                    await this.pocakaj(Math.min(400,this.gameSpeed/2));
+                    if(konec())return;
+                    kontra=!soigralec&&ai.izberi_Kontra(p);
+                }
+                if(konec())return;
+                g.igralec_izbral_kontra[p]=true;
+                this.log_Add(kontra?C_LOG_INFO:C_LOG_NORMAL,utils.get_Igralec_Ime(p,C.VELIKA_ZACETNICA)+(kontra?' reče KONTRA! Točke štejejo dvojno.':' ne gre kontra.'));
+                if(kontra){
+                    g.tip_igre_kontra=true;
+                    document.getElementById('gameTypeDisplay').textContent=utils.get_Opis_Igre(g.tip_igre)+' (kontra)';
+                    return;
+                }
+            }
+        }
+        handleKontra(k){
+            if(!this.kontraModal.classList.contains('active'))return;
+            this.kontraModal.classList.remove('active');
+            this.odgovorKontra(k);
+        }
+        // Trije igralci, navadna igra: kdor je rufal, lahko zamenja 2 karti s talonom.
+        async izberi_Talon(konec){
+            const g=gameData.igra;
+            if(g.stevilo_igralcev!==3||g.tip_igre!==C.IGRA_TIP_3)return;
+            let karte;
+            if(g.igralec_rufa===0){
+                this.log_Add(C_LOG_INFO,'Zamenjaš lahko 2 karti s talonom.');
+                this.talonModal.classList.add('active');
+                document.getElementById('talon').classList.remove('visible');
+                this.enableCardSelection(0,2);
+                karte=await new Promise(odgovor=>this.odgovorTalon=odgovor);
+            }else{
+                await this.pocakaj(this.gameSpeed);
+                if(konec())return;
+                karte=ai.zamenjaj_Talon(g.igralec_rufa);
+            }
+            if(konec())return;
+            this.performTalonExchange(g.igralec_rufa,karte);
+            await this.pocakaj(700);
+        }
+        confirmTalonExchange(){
+            if(this.selectedCards.length!==2){this.log_Add(C_LOG_WARNING,'Za menjavo izberi točno 2 karti.');return}
+            this.koncajTalon(this.selectedCards.map(i=>gameData.karte_igralec[0][i]));
+        }
+        koncajTalon(karte){
+            if(!this.talonModal.classList.contains('active'))return;
+            this.talonModal.classList.remove('active');
+            this.izbiraKart=0;
+            this.odgovorTalon(karte);
+        }
+        performTalonExchange(p,karte){
+            const ime=utils.get_Igralec_Ime(p,C.VELIKA_ZACETNICA);
+            if(karte.length!==2){
+                this.log_Add(C_LOG_NORMAL,ime+' ne zamenja talona.');
+                this.updatePlayerCards(p);
+                return;
+            }
+            let pike=0;
+            karte.forEach((k,i)=>{
+                gameData.karte_igralec[p][gameData.karte_igralec[p].indexOf(k)]=gameData.karte_talon[i];
+                gameData.karte_talon[i]=k;
+                if(utils.get_Vrednost_Karte(k)>=10)pike+=10;
+            });
+            gameData.igra.info_talon_zamenjan=true;
+            this.log_Add(C_LOG_NORMAL,ime+' zamenja 2 karti s talonom.');
+            if(pike>0){
+                const nasprotnik=[1,2,3].map(n=>(p+n)%4).find(i=>gameData.igra.igralec_igra[i]);
+                this.data_Stihi_Dodaj_Igralcu_Klic(nasprotnik,pike);
+                this.log_Add(C_LOG_INFO,'Nasprotna skupina dobi '+pike+' pik v obliki klica.');
+                this.updateScoreTable();
+            }
+            this.updateDisplay();
+        }
         askForTrump(p){
             if(p===0){
                 this.log_Add(C_LOG_INFO,'Izberi aduta.');
@@ -1421,16 +1743,18 @@
                 document.querySelector('.btn-suit[data-suit="'+suggested.barva+'"]').classList.add('selected');
                 // Označi predlagan tip
                 document.querySelectorAll('.btn-card-type').forEach(b=>b.classList.remove('selected'));
-                document.querySelector('.btn-card-type[data-type="'+suggested.tip+'"]').classList.add('selected');
+                const stirje = gameData.igra.stevilo_igralcev === 4; // sicer se izbere samo barva
+                document.querySelector('#trumpSelectionOverlay .card-type-buttons').style.display = stirje ? '' : 'none';
+                if(stirje) document.querySelector('.btn-card-type[data-type="'+suggested.tip+'"]').classList.add('selected');
                 // Omogoči gumb za potrditev
                 document.getElementById('btnConfirmTrumpOverlay').disabled = false;
                 document.getElementById('trumpSelectionOverlay').classList.add('active');
             }else{
                 // V Delphiju ni DEBUG sporočila "izbira aduta..."
-                setTimeout(()=>{
+                this.pozneje(()=>{
                     const tr=ai.izberi_Adut(p);
                     // Kot v Delphiju uBoard.pas:1142-1145 (brez ":" pred barvo)
-                    this.log_Add(C_LOG_INFO,utils.get_Igralec_Ime(p,C.VELIKA_ZACETNICA)+' je izbral aduta '+C.BARVA_SYMBOLS[tr.barva]+' '+C.TIP_SYMBOLS[tr.tip]+'.');
+                    this.log_Add(C_LOG_INFO,utils.get_Igralec_Ime(p,C.VELIKA_ZACETNICA)+' je izbral aduta '+this.opis_Aduta(tr.barva,tr.tip)+'.');
                     this.handleTrumpSelection(tr.barva,tr.tip);
                 },this.gameSpeed);
             }
@@ -1455,7 +1779,9 @@
                 btn.disabled = true;
             }
         }
+        opis_Aduta(b,t){return C.BARVA_SYMBOLS[b]+(t===C.TIP_NULL?'':' '+C.TIP_SYMBOLS[t])}
         confirmTrumpSelection(){
+            if(!document.getElementById('trumpSelectionOverlay').classList.contains('active')) return;
             if(this.selectedTrumpSuit === null || this.selectedTrumpType === null) return;
             this.handleTrumpSelection(this.selectedTrumpSuit, this.selectedTrumpType);
         }
@@ -1463,23 +1789,25 @@
             document.getElementById('trumpSelectionOverlay').classList.remove('active');
             gameData.rufanje_izbrana_karta.barva=b;
             gameData.rufanje_izbrana_karta.tip=t;
-            const rk=utils.get_Karta_Id(b,t);
             // Za igralca 0 log sporočilo (kot v Delphiju uBoard.pas:624-626)
             if(gameData.igra.igralec_rufa === 0){
-                this.log_Add(C_LOG_INFO,'Izbral si aduta: '+C.BARVA_SYMBOLS[b]+' '+C.TIP_SYMBOLS[t]+'.');
+                this.log_Add(C_LOG_INFO,'Izbral si aduta: '+this.opis_Aduta(b,t)+'.');
             }
             // Za AI igralce je log sporočilo že dodano v askForTrump() funkciji
             const td=document.getElementById('adutDisplay');
-            td.innerHTML=C.BARVA_SYMBOLS[b]+' '+C.TIP_SYMBOLS[t];
+            td.textContent=this.opis_Aduta(b,t);
             td.style.color=C.BARVA_COLORS[b];
 
             // ADUT_CAKAMO_IZBIRO -> ADUT_IZBRAN
             this.setGameStatus(C.IGRA_STATUS_ADUT_IZBRAN,'Adut izbran');
 
             // ADUT_IZBRAN -> razdeli drugi del -> IZBIRANJE_IGRE
+            const tek=this.tek,konec=()=>tek!==this.tek;
             (async () => {
-                await new Promise(resolve => setTimeout(resolve, 500));
+                await this.pocakaj(500);
+                if(konec())return;
                 await this.playSound('soundMet'); // Kot v Delphiju uBoard.pas:1177
+                if(konec())return;
                 this.razdeli_Karte_Del2();
                 this.setGameStatus(C.IGRA_STATUS_IZBIRANJE_IGRE,'Drugi del kart razdeljen, izbiranje igre');
                 this.updateDisplay();
@@ -1487,18 +1815,13 @@
                 // Začni izbiranje igre - vsi igralci po vrsti od tistega ki začne
                 const zacel = gameData.igra.igralec_rufa;
                 gameData.igra.igralec_na_potezi = zacel;
-                for(let i=0;i<4;i++) gameData.igra.igralec_izbral_igro[i]=false;
+                for(let i=0;i<4;i++) gameData.igra.igralec_izbral_igro[i]=!gameData.igra.igralec_igra[i];
                 gameData.igra.tip_igre = C.NULL;
                 gameData.igra.tip_igre_predlagal = C.NULL;
                 this.updateStatus(utils.get_Igralec_Ime(zacel,C.VELIKA_ZACETNICA)+' - izberi tip igre');
                 this.askForGameType(zacel);
             })();
         }
-        startTalonExchange(){this.setGameStatus(C.IGRA_STATUS_IGRA_SE_LAHKO_ZACNE,'Začetek zamenjave talona');if(gameData.igra.tip_igre===C.IGRA_TIP_3||gameData.igra.tip_igre===C.IGRA_TIP_6)this.askForTalonExchange(gameData.igra.igralec_rufa);else this.startPlayingPhase()}
-        askForTalonExchange(p){if(p===0)this.showTalonExchangeModal();else setTimeout(()=>this.performTalonExchange(p,ai.zamenjaj_Talon(p)),this.gameSpeed)}
-        showTalonExchangeModal(){const td=document.getElementById('talonDisplay');td.innerHTML='';for(let i=0;i<4;i++)td.appendChild(utils.createCardElement(gameData.karte_talon[i]));this.selectedCards=[];this.talonModal.classList.add('active');this.enableCardSelection(0,2)}
-        confirmTalonExchange(){if(this.selectedCards.length!==2){alert('Izberi točno 2 karti za zamenjavo!');return}this.talonModal.classList.remove('active');const ex=this.selectedCards.map(i=>gameData.karte_igralec[0][i]);this.performTalonExchange(0,ex)}
-        performTalonExchange(p,ce){if(!ce||ce.length===0)this.log_Add(C_LOG_NORMAL,utils.get_Igralec_Ime(p,C.VELIKA_ZACETNICA)+' ne zamenja talona.');else{for(let i=0;i<ce.length;i++){const ci=gameData.karte_igralec[p].indexOf(ce[i]);if(ci!==-1){const tm=gameData.karte_igralec[p][ci];gameData.karte_igralec[p][ci]=gameData.karte_talon[i];gameData.karte_talon[i]=tm}}this.log_Add(C_LOG_NORMAL,utils.get_Igralec_Ime(p,C.VELIKA_ZACETNICA)+' zamenja talon.');gameData.igra.info_talon_zamenjan=true}this.startPlayingPhase()}
         startPlayingPhase(){
             this.setGameStatus(C.IGRA_STATUS_IGRA,'Začetek igranja');
             // Kdo začne je že nastavljeno v finishGameTypeSelection()
@@ -1511,18 +1834,155 @@
             this.updateStatus('Igra teče - vrzi karto');
             this.askForCardPlay(gameData.igra.igralec_na_potezi);
         }
-        askForCardPlay(p){this.updatePlayerIndicators();if(p===0)this.enableCardSelection(0,1);else setTimeout(()=>this.handleCardPlay(p,ai.vrzi_Karto(p)),this.gameSpeed)}
-        enableCardSelection(p,mc){this.selectedCards=[];const cc=document.getElementById('cards-player'+p);cc.querySelectorAll('.card').forEach(ce=>{ce.onclick=()=>{const i=parseInt(ce.dataset.cardIndex);const cid=gameData.karte_igralec[p][i];if(cid===C.KARTA_NULL)return;if(mc===1)this.handleCardPlay(p,cid);else{if(this.selectedCards.includes(i)){this.selectedCards=this.selectedCards.filter(x=>x!==i);ce.classList.remove('selected')}else if(this.selectedCards.length<mc){this.selectedCards.push(i);ce.classList.add('selected')}}}})}
+        askForCardPlay(p){this.updatePlayerIndicators();if(p===0){this.predlog=ai.vrzi_Karto(0);this.log_Add(C_LOG_INFO,'Predlagam, da vržeš '+utils.get_Opis_Karte(this.predlog)+'.');this.enableCardSelection(0,1)}else this.pozneje(()=>this.handleCardPlay(p,ai.vrzi_Karto(p)),this.gameSpeed)}
+        enableCardSelection(p,mc){this.izbiraKart=mc;this.selectedCards=[];const cc=document.getElementById('cards-player'+p);cc.querySelectorAll('.card').forEach(ce=>{if(mc===1){const k=gameData.karte_igralec[p][parseInt(ce.dataset.cardIndex)];ce.classList.toggle('ne-sme',!rules.met_Karte_Dovoljen(k));ce.classList.toggle('predlog',k===this.predlog)}ce.onclick=()=>{const i=parseInt(ce.dataset.cardIndex);const cid=gameData.karte_igralec[p][i];if(cid===C.KARTA_NULL)return;if(mc===1)this.handleCardPlay(p,cid);else{if(this.selectedCards.includes(i)){this.selectedCards=this.selectedCards.filter(x=>x!==i);ce.classList.remove('selected')}else if(this.selectedCards.length<mc){this.selectedCards.push(i);ce.classList.add('selected')}}}})}
         handleCardPlay(p,cid){
-            // Preveri status igre - ne dovoli igranja če je igra končana
-            if(gameData.igra.status===C.IGRA_STATUS_IGRA_KONCANA||gameData.igra.status===C.IGRA_STATUS_TURNEJA_KONCANA){
-                this.log_Add(C_LOG_ERROR,'Igra je končana! Ne moreš več igrati.');
+            const g=gameData.igra,r=gameData.rufanje_izbrana_karta;
+            if(g.status!==C.IGRA_STATUS_IGRA||g.igralec_na_potezi!==p||g.igralec_vrgel_karto[p])return;
+            if(p===0){
+                if(!rules.met_Karte_Dovoljen(cid)){
+                    this.log_Add(C_LOG_WARNING,'Met karte ni dovoljen: '+utils.get_Opis_Karte(cid)+'.');
+                    return;
+                }
+                this.izbiraKart=0;
+            }
+            this.playSound('soundMet');
+            const ci=gameData.karte_igralec[p].indexOf(cid);
+            if(ci!==-1)gameData.karte_igralec[p][ci]=C.KARTA_NULL;
+            gameData.karte_miza[p]=cid;
+            g.igralec_vrgel_karto[p]=true;
+            this.log_Add(C_LOG_NORMAL,utils.get_Igralec_Ime(p,C.VELIKA_ZACETNICA)+' vrže '+utils.get_Opis_Karte(cid)+'.');
+            this.updateDisplay();
+            if(!g.info_adut_zunaj&&r.tip!==C.TIP_NULL&&cid===utils.get_Karta_Id(r.barva,r.tip)){
+                g.info_adut_zunaj=true;
+                this.log_Add(C_LOG_INFO,'Rufana karta je prišla ven!');
+                this.board_Obdelaj_Skupine();
+            }
+            if(this.board_Obdelaj_Klic(p,cid))return; // klic zapre igro; na potezi ostane, kdor je klical
+            if(g.igralec_igra.every((igra,i)=>!igra||g.igralec_vrgel_karto[i]))this.pozneje(()=>this.board_Obdelaj_Stih(),this.gameSpeed);
+            else{
+                utils.set_Na_Potezi_Naslednji_Igralec();
+                this.askForCardPlay(g.igralec_na_potezi);
+            }
+        }
+        // Igri 9 in 12 (berač, durhmaraš): brez aduta, igra predlagatelj.
+        igra_Brez_Aduta(){return [C.IGRA_TIP_9,C.IGRA_TIP_12].includes(gameData.igra.tip_igre)}
+        nastavi_Skupine(zacel){
+            const g=gameData.igra;
+            for(let i=0;i<4;i++)g.igralec_je_v_skupini[i]=!g.igralec_igra[i]?C.SKUPINA_NULL:zacel.includes(i)?C.SKUPINA_ZACEL:C.SKUPINA_DRUGI;
+            this.data_Stihi_Osvezi_Skupne_Tocke_Igralca();
+        }
+        // Kliče se na začetku igre in ko pade rufana karta.
+        board_Obdelaj_Skupine(){
+            const g=gameData.igra;
+            let zacel=null;
+            if(this.igra_Brez_Aduta())zacel=[g.tip_igre_predlagal];
+            else if(g.stevilo_igralcev!==4)zacel=[g.igralec_rufa];
+            else if(g.info_adut_zunaj)zacel=[g.igralec_rufa,g.igralec_na_potezi];
+            if(zacel){
+                this.nastavi_Skupine(zacel);
+                this.log_Add(C_LOG_INFO,'Znano je, kdo v tej igri igra skupaj.');
+            }
+            this.Slike_Igralcev_Refresh();
+        }
+        // Kdo ima rufano karto še v roki (NULL, če je že zunaj).
+        kdo_Ima_Rufano(){
+            const r=gameData.rufanje_izbrana_karta;
+            if(r.tip===C.TIP_NULL)return C.NULL;
+            return gameData.karte_igralec.findIndex(k=>k.includes(utils.get_Karta_Id(r.barva,r.tip)));
+        }
+        // Ob koncu igre: če rufana karta še ni padla, se pokaže, kdo jo ima.
+        razkrij_Skupine(){
+            const g=gameData.igra;
+            if(g.igralec_je_v_skupini[g.igralec_rufa]!==C.SKUPINA_NULL)return;
+            const p=this.kdo_Ima_Rufano();
+            this.nastavi_Skupine([g.igralec_rufa,p]);
+            this.log_Add(C_LOG_INFO,'Rufano karto ima še '+utils.get_Igralec_Ime(p,C.MALA_ZACETNICA)+'.');
+            this.Slike_Igralcev_Refresh();
+            this.updateScoreTable();
+        }
+        // Vrne true, če klic zapre igro.
+        board_Obdelaj_Klic(p,cid){
+            const g=gameData.igra;
+            if(g.igralec_zacel_za_stih!==p||this.igra_Brez_Aduta())return false;
+            const t=utils.get_Tip_Karte(cid),b=utils.get_Barva_Karte(cid);
+            if(!((t===C.TIP_K&&ai.ima(p,b,C.TIP_Q))||(t===C.TIP_Q&&ai.ima(p,b,C.TIP_K))))return false;
+            const klic=b===gameData.rufanje_izbrana_karta.barva?C.KLIC_40:C.KLIC_20;
+            this.playSound('soundKlic'+klic);
+            this.data_Stihi_Dodaj_Igralcu_Klic(p,klic);
+            this.log_Add(C_LOG_NORMAL,utils.get_Igralec_Ime(p,C.VELIKA_ZACETNICA)+' kliče '+klic+'!');
+            this.showCallIndicator(klic);
+            this.updateScoreTable();
+            if(this.get_Stevilo_Tock_Skupine_Igralca(p)<66)return false;
+            this.razlog=utils.get_Igralec_Ime(p,C.VELIKA_ZACETNICA)+' je s klicem '+klic+' zaprl igro.';
+            this.setGameStatus(C.IGRA_STATUS_KLIC_ZAPRTI,'Klic zaprti - 66+ točk');
+            this.log_Add(C_LOG_NORMAL,'Klic in igra se zapira.');
+            this.pozneje(()=>this.board_Obdelaj_Igro(),this.gameSpeed);
+            return true;
+        }
+        // Igra se konča predčasno, ker skupini, ki igra, ni uspelo; w je med zmagovalci.
+        neuspesna_Igra(w,sporocilo){
+            gameData.igra.igralec_na_potezi=w;
+            this.razlog=sporocilo;
+            this.log_Add(C_LOG_INFO,sporocilo);
+            this.showPuscica(w);
+            this.showPlayerIndicator(w);
+            this.setGameStatus(C.IGRA_STATUS_POBERI_STIH);
+            this.pozneje(()=>{this.hidePlayerIndicator(w);this.hidePuscice();this.board_Obdelaj_Igro()},this.gameSpeed*2);
+        }
+        board_Obdelaj_Stih(){
+            const g=gameData.igra,st=gameData.stihi,w=utils.get_Stih_Kdo_Pobere(),ime=utils.get_Igralec_Ime(w,C.VELIKA_ZACETNICA);
+            this.setGameStatus(C.IGRA_STATUS_POBERI_STIH);
+            // šnop'c: 66 pik v treh štihih (trije ali dva igralca: v štirih). Kot v Delphiju se to preveri
+            // ob naslednjem štihu, zato klic na njegovem začetku igro še lahko zapre.
+            if(g.tip_igre===C.IGRA_TIP_6&&st.stevilo_stihov>=(g.stevilo_igralcev===4?3:4)){
+                this.razkrij_Skupine();
+                if(this.get_Stevilo_Tock_Skupine_Igralca(g.igralec_rufa)>=66){
+                    g.igralec_na_potezi=g.igralec_rufa;
+                    this.razlog='Skupina je zbrala 66 pik.';
+                    this.board_Obdelaj_Igro();
+                }else this.neuspesna_Igra(g.igralec_je_v_skupini.indexOf(C.SKUPINA_DRUGI),'Skupina ni pravočasno zbrala 66 pik - šnop\'c ni uspel.');
                 return;
             }
-            if(p===0&&!rules.met_Karte_Dovoljen(cid))return;this.playSound('soundMet');const ci=gameData.karte_igralec[p].indexOf(cid);if(ci!==-1)gameData.karte_igralec[p][ci]=C.KARTA_NULL;gameData.karte_miza[p]=cid;gameData.igra.igralec_vrgel_karto[p]=true;this.log_Add(C_LOG_NORMAL,utils.get_Igralec_Ime(p,C.VELIKA_ZACETNICA)+' vrže '+utils.get_Opis_Karte(cid)+'.');this.updateDisplay();if(!gameData.igra.info_adut_zunaj&&utils.get_Barva_Karte(cid)===gameData.rufanje_izbrana_karta.barva&&utils.get_Tip_Karte(cid)===gameData.rufanje_izbrana_karta.tip){gameData.igra.info_adut_zunaj=true;this.log_Add(C_LOG_INFO,'Rufana karta je prišla ven!');this.board_Obdelaj_Skupine()}this.board_Obdelaj_Klic(p,cid);const ap=gameData.igra.igralec_igra.every((pl,i)=>!pl||gameData.igra.igralec_vrgel_karto[i]);if(ap)setTimeout(()=>this.board_Obdelaj_Stih(),this.gameSpeed);else{utils.set_Na_Potezi_Naslednji_Igralec();this.askForCardPlay(gameData.igra.igralec_na_potezi)}}
-        board_Obdelaj_Skupine(){if(gameData.igra.stevilo_igralcev!==4||gameData.igra.info_adut_zunaj||gameData.igra.tip_igre===C.IGRA_TIP_9||gameData.igra.tip_igre===C.IGRA_TIP_12){for(let i=0;i<4;i++)gameData.igra.igralec_je_v_skupini[i]=C.SKUPINA_NULL;if(gameData.igra.stevilo_igralcev!==4||gameData.igra.tip_igre===C.IGRA_TIP_9||gameData.igra.tip_igre===C.IGRA_TIP_12)gameData.igra.igralec_je_v_skupini[gameData.igra.igralec_na_potezi]=C.SKUPINA_ZACEL;else{gameData.igra.igralec_je_v_skupini[gameData.igra.igralec_rufa]=C.SKUPINA_ZACEL;gameData.igra.igralec_je_v_skupini[gameData.igra.igralec_na_potezi]=C.SKUPINA_ZACEL}for(let i=0;i<4;i++)if(gameData.igra.igralec_igra[i]&&gameData.igra.igralec_je_v_skupini[i]===C.SKUPINA_NULL)gameData.igra.igralec_je_v_skupini[i]=C.SKUPINA_DRUGI;this.log_Add(C_LOG_INFO,'Znano je kdo v tej igri igra skupaj.')}this.Slike_Igralcev_Refresh()}
-        board_Obdelaj_Klic(p,cid){if(gameData.igra.igralec_zacel_za_stih!==p)return;if(gameData.igra.tip_igre!==C.IGRA_TIP_3&&gameData.igra.tip_igre!==C.IGRA_TIP_6)return;const t=utils.get_Tip_Karte(cid),b=utils.get_Barva_Karte(cid);let hp=false;if(t===C.TIP_K){for(let k=0;k<8;k++){const kt=gameData.karte_igralec[p][k];if(kt!==C.NULL&&utils.get_Tip_Karte(kt)===C.TIP_Q&&utils.get_Barva_Karte(kt)===b)hp=true}}else if(t===C.TIP_Q){for(let k=0;k<8;k++){const kt=gameData.karte_igralec[p][k];if(kt!==C.NULL&&utils.get_Tip_Karte(kt)===C.TIP_K&&utils.get_Barva_Karte(kt)===b)hp=true}}if(hp){if(b===gameData.rufanje_izbrana_karta.barva){this.playSound('soundKlic40');this.data_Stihi_Dodaj_Igralcu_Klic(p,C.KLIC_40);this.log_Add(C_LOG_NORMAL,utils.get_Igralec_Ime(p,C.VELIKA_ZACETNICA)+' kliče 40!');this.showCallIndicator(40)}else{this.playSound('soundKlic20');this.data_Stihi_Dodaj_Igralcu_Klic(p,C.KLIC_20);this.log_Add(C_LOG_NORMAL,utils.get_Igralec_Ime(p,C.VELIKA_ZACETNICA)+' kliče 20!');this.showCallIndicator(20)}this.updateScoreTable();if(this.get_Stevilo_Tock_Skupine_Igralca(p)>=66){gameData.igra.igralec_na_potezi=p;this.setGameStatus(C.IGRA_STATUS_KLIC_ZAPRTI,'Klic zaprti - 66+ točk');this.log_Add(C_LOG_NORMAL,'Klic in igra se zapira.');setTimeout(()=>this.board_Obdelaj_Igro(),this.gameSpeed)}}}
-        board_Obdelaj_Stih(){const w=utils.get_Stih_Kdo_Pobere();if((gameData.igra.tip_igre===C.IGRA_TIP_9)||(gameData.igra.tip_igre===C.IGRA_TIP_12)){if(w!==gameData.igra.igralec_zacel_za_stih){gameData.igra.igralec_na_potezi=w;this.log_Add(C_LOG_INFO,utils.get_Igralec_Ime(w,C.VELIKA_ZACETNICA)+' pobere štih - igra ni uspešno končana.');this.showPuscica(w);this.showPlayerIndicator(w);setTimeout(()=>{this.hidePlayerIndicator(w);this.hidePuscice();this.board_Obdelaj_Igro()},this.gameSpeed*2);return}}let tv=0;for(let i=0;i<4;i++)if(gameData.karte_miza[i]!==C.KARTA_NULL)tv+=utils.get_Vrednost_Karte(gameData.karte_miza[i]);const si=gameData.stihi.stevilo_stihov;gameData.stihi.stih[si].igralec_zacel=gameData.igra.igralec_zacel_za_stih;gameData.stihi.stih[si].igralec_pobral=w;gameData.stihi.stih[si].vrednost_stiha=tv;for(let i=0;i<4;i++){gameData.stihi.stih[si].karte[i]=gameData.karte_miza[i];gameData.karte_miza[i]=C.KARTA_NULL}gameData.stihi.stevilo_stihov++;this.data_Stihi_Dodaj_Igralcu_Tocke_Stiha_Igralca(w,tv);this.log_Add(C_LOG_NORMAL,'Karte pobere '+utils.get_Igralec_Ime(w,C.MALA_ZACETNICA)+' ('+tv+' točk).');this.updateScoreTable();this.updateDisplay();this.Stihi_Slike_Refresh();this.showPuscica(w);this.showPlayerIndicator(w);setTimeout(()=>{this.hidePlayerIndicator(w);this.hidePuscice();gameData.igra.igralec_na_potezi=w;gameData.igra.igralec_zacel_za_stih=w;for(let i=0;i<4;i++)gameData.igra.igralec_vrgel_karto[i]=false;const pt=this.get_Stevilo_Tock_Skupine_Igralca(w),nmc=this.get_Igralec_Stevilo_Kart(w)===0;if(pt>=66||nmc)this.board_Obdelaj_Igro();else this.askForCardPlay(gameData.igra.igralec_na_potezi)},this.gameSpeed*2)}
+            if(this.igra_Brez_Aduta()&&w!==g.igralec_zacel_za_stih){
+                this.neuspesna_Igra(w,ime+' pobere štih - igra ni uspešno končana.');
+                return;
+            }
+            // šnop'c: skupina, ki je rufala, ne sme izgubiti štiha
+            if(g.tip_igre===C.IGRA_TIP_6){
+                const sk=g.igralec_je_v_skupini[w];
+                const nasprotnik=sk===C.SKUPINA_NULL?(w!==g.igralec_rufa&&w!==this.kdo_Ima_Rufano()):sk===C.SKUPINA_DRUGI;
+                if(nasprotnik){this.neuspesna_Igra(w,ime+' pobere štih - šnop\'c ni uspel.');return}
+            }
+            const tv=gameData.karte_miza.reduce((v,k)=>v+(k===C.KARTA_NULL?0:utils.get_Vrednost_Karte(k)),0);
+            const stih=st.stih[st.stevilo_stihov++];
+            stih.igralec_zacel=g.igralec_zacel_za_stih;
+            stih.igralec_pobral=w;
+            stih.vrednost_stiha=tv;
+            for(let i=0;i<4;i++){stih.karte[i]=gameData.karte_miza[i];gameData.karte_miza[i]=C.KARTA_NULL}
+            this.data_Stihi_Dodaj_Igralcu_Tocke_Stiha_Igralca(w,tv);
+            this.log_Add(C_LOG_NORMAL,'Karte pobere '+utils.get_Igralec_Ime(w,C.MALA_ZACETNICA)+' ('+tv+' točk).');
+            this.updateScoreTable();
+            this.updateDisplay();
+            this.Stihi_Slike_Refresh();
+            this.showPuscica(w);
+            this.showPlayerIndicator(w);
+            this.pozneje(()=>{
+                this.hidePlayerIndicator(w);
+                this.hidePuscice();
+                g.igralec_na_potezi=g.igralec_zacel_za_stih=w;
+                g.igralec_vrgel_karto.fill(false);
+                const zadosti=!this.igra_Brez_Aduta()&&this.get_Stevilo_Tock_Skupine_Igralca(w)>=66;
+                if(zadosti||this.get_Igralec_Stevilo_Kart(w)===0){
+                    this.razlog=zadosti?'Skupina je zbrala 66 pik.':ime+(this.igra_Brez_Aduta()?' je pobral vse štihe.':' je pobral zadnji štih.');
+                    this.board_Obdelaj_Igro();
+                }
+                else{
+                    this.setGameStatus(C.IGRA_STATUS_IGRA);
+                    this.askForCardPlay(w);
+                }
+            },this.gameSpeed*2);
+        }
         showWinners(winners){
             const winnersDiv = document.getElementById('winWinners');
             if(!winnersDiv) return;
@@ -1548,11 +2008,45 @@
                 winnersDiv.appendChild(card);
             });
         }
-        board_Obdelaj_Igro(){if(gameData.igra.status===C.IGRA_STATUS_IGRA_KONCANA){this.log_Add(C_LOG_ERROR,'Igra je že končana!');return}this.setGameStatus(C.IGRA_STATUS_IGRA_KONCANA,'Igra končana');const wn=gameData.igra.igralec_na_potezi,wg=gameData.igra.igralec_je_v_skupini[wn];let nw=0,wrs=[];if(wg===C.SKUPINA_NULL){nw=1;wrs=[wn]}else{for(let i=0;i<4;i++)if(gameData.igra.igralec_je_v_skupini[i]===wg){nw++;wrs.push(i)}}let pt=gameData.igra.tip_igre;if(gameData.igra.tip_igre===C.IGRA_TIP_3){let op=0;for(let i=0;i<4;i++)if(gameData.igra.igralec_je_v_skupini[i]!==wg)op+=gameData.stihi.tocke_stihov_igralec[i];pt=op>=33?1:(op>0?2:3)}if(gameData.igra.tip_igre_kontra)pt*=2;this.log_Add(C_LOG_INFO,'Igra končana! Točke: '+pt);if(wrs.includes(0))this.playSound('soundZmaga');else this.playSound('soundNeuspeh');let wt='Zmagovalci:';if(nw===1)wt='Zmagovalec:';else if(nw===2)wt='Zmagovalca:';document.getElementById('winTitle').textContent=wt;this.showWinners(wrs);document.getElementById('winPoints').textContent='Osvojene točke: '+pt;this.winOverlay.classList.add('active')}
+        board_Obdelaj_Igro(){
+            const g=gameData.igra,st=gameData.stihi;
+            if(g.status===C.IGRA_STATUS_IGRA_KONCANA)return;
+            this.setGameStatus(C.IGRA_STATUS_IGRA_KONCANA,'Igra končana');
+            this.razkrij_Skupine();
+            const sk=g.igralec_je_v_skupini,skupina=sk[g.igralec_na_potezi];
+            const wrs=[0,1,2,3].filter(i=>sk[i]===skupina),nasprotniki=[0,1,2,3].filter(i=>g.igralec_igra[i]&&sk[i]!==skupina);
+            let pt=g.tip_igre;
+            if(pt===C.IGRA_TIP_3){
+                // klici nasprotnikov štejejo le, če imajo kak štih
+                const vsota=a=>nasprotniki.reduce((v,i)=>v+a[i],0);
+                let op=vsota(st.tocke_stihov_igralec);
+                if(op>0)op+=vsota(st.tocke_klici_igralec);
+                pt=op>=33?1:(op>0?2:3);
+            }
+            if(g.tip_igre_kontra)pt*=2;
+            const opis=pt+(g.tip_igre_kontra?' (kontra)':'');
+            this.log_Add(C_LOG_INFO,'Igra končana! Točke: '+opis+'. Zmaga: '+wrs.map(i=>gameData.nastavitve.igralec_ime[i]).join(', ')+'.');
+            // neuspeh se sliši, če igra 6, 9 ali 12 ne uspe tistemu, ki jo igra (kot v Delphiju)
+            const glavni=this.igra_Brez_Aduta()?g.tip_igre_predlagal:g.igralec_rufa;
+            this.playSound(g.tip_igre!==C.IGRA_TIP_3&&!wrs.includes(glavni)?'soundNeuspeh':'soundZmaga');
+            document.getElementById('winTitle').textContent=wrs.length===1?'Zmagovalec:':wrs.length===2?'Zmagovalca:':'Zmagovalci:';
+            const izid=document.getElementById('winIzid'),zmagal=wrs.includes(0);
+            izid.textContent=zmagal?'Zmagal si!':'Izgubil si';
+            izid.classList.toggle('izguba',!zmagal);
+            const imena=a=>a.map(i=>gameData.nastavitve.igralec_ime[i]).join(', '),pike=a=>a.reduce((v,i)=>v+st.tocke_skupaj_igralec[i],0);
+            document.getElementById('winPike').textContent=this.igra_Brez_Aduta()?'':'Pike: '+imena(wrs)+' '+pike(wrs)+' · '+imena(nasprotniki)+' '+pike(nasprotniki);
+            document.getElementById('winRazlog').textContent=this.razlog;
+            this.showWinners(wrs);
+            document.getElementById('winPoints').textContent='Osvojene točke: '+opis;
+            document.getElementById('winTurneja').textContent=gameData.turneja.ena_igra?'':this.obdelaj_Turnejo(wrs,pt);
+            this.winOverlay.classList.add('active');
+        }
         data_Stihi_Dodaj_Igralcu_Klic(p,v){gameData.stihi.tocke_klici_igralec[p]+=v;this.data_Stihi_Osvezi_Skupne_Tocke_Igralca(p)}
         data_Stihi_Dodaj_Igralcu_Tocke_Stiha_Igralca(p,v){gameData.stihi.tocke_stihov_igralec[p]+=v;this.data_Stihi_Osvezi_Skupne_Tocke_Igralca(p)}
         data_Stihi_Osvezi_Skupne_Tocke_Igralca(p){const ls=[0,0,0];for(let i=0;i<4;i++){const sk=gameData.igra.igralec_je_v_skupini[i];if(sk!==C.SKUPINA_NULL)ls[sk]+=gameData.stihi.tocke_stihov_igralec[i]}for(let i=0;i<4;i++){if(gameData.igra.igralec_je_v_skupini[i]===C.SKUPINA_NULL){gameData.stihi.tocke_skupaj_igralec[i]=gameData.stihi.tocke_stihov_igralec[i]===0?0:(gameData.stihi.tocke_klici_igralec[i]+gameData.stihi.tocke_stihov_igralec[i])}else{const sk=gameData.igra.igralec_je_v_skupini[i];gameData.stihi.tocke_skupaj_igralec[i]=ls[sk]===0?0:(gameData.stihi.tocke_klici_igralec[i]+gameData.stihi.tocke_stihov_igralec[i])}}}
         get_Stevilo_Tock_Skupine_Igralca(p){let st=0;if(gameData.igra.igralec_je_v_skupini[p]===C.SKUPINA_NULL)st=gameData.stihi.tocke_skupaj_igralec[p];else{for(let i=0;i<4;i++)if(gameData.igra.igralec_je_v_skupini[p]===gameData.igra.igralec_je_v_skupini[i])st+=gameData.stihi.tocke_skupaj_igralec[i]}return st}
+        // Točke skupine tudi, če še nima štiha.
+        get_Tocke_Skupine_Teoreticno(p){const st=gameData.stihi,sk=gameData.igra.igralec_je_v_skupini;let v=0;for(let i=0;i<4;i++)if(i===p||(sk[p]!==C.SKUPINA_NULL&&sk[i]===sk[p]))v+=st.tocke_klici_igralec[i]+st.tocke_stihov_igralec[i];return v}
         get_Igralec_Stevilo_Kart(p){let sc=0;for(let k=0;k<8;k++)if(gameData.karte_igralec[p][k]!==C.KARTA_NULL)sc++;return sc}
         showStihiModal(){
             const content = document.getElementById('stihiContent');
@@ -1633,10 +2127,10 @@
             this.updatePlayerCards(0);
         }
         updateDisplay(){for(let p=0;p<4;p++)this.updatePlayerCards(p);this.updateTableCards();this.updateTalon()}
-        updatePlayerCards(p){const c=document.getElementById('cards-player'+p);c.innerHTML='';for(let i=0;i<8;i++){const cid=gameData.karte_igralec[p][i];if(cid!==C.KARTA_NULL){const ce=p===0?utils.createCardElement(cid):utils.createCardBack(cid);ce.dataset.cardIndex=i;c.appendChild(ce)}}}
+        updatePlayerCards(p){const c=document.getElementById('cards-player'+p);c.innerHTML='';for(let i=0;i<8;i++){const cid=gameData.karte_igralec[p][i];if(cid!==C.KARTA_NULL){const ce=p===0?utils.createCardElement(cid):utils.createCardBack(cid);ce.dataset.cardIndex=i;c.appendChild(ce)}}if(p===0&&this.izbiraKart)this.enableCardSelection(0,this.izbiraKart)}
         updateTableCards(){for(let p=0;p<4;p++){const ce=document.getElementById('table-card'+p);ce.innerHTML='';if(gameData.karte_miza[p]!==C.KARTA_NULL)ce.appendChild(utils.createCardElement(gameData.karte_miza[p]))}}
-        updateTalon(){for(let i=0;i<4;i++){const te=document.getElementById('talon'+i);if(te)te.style.display=(gameData.karte_talon[i]!==C.KARTA_NULL&&!gameData.igra.info_talon_zamenjan)?'block':'none'}}
-        updateScoreTable(){for(let p=0;p<4;p++){const ek=document.getElementById('gscore'+p+'-klic');const es=document.getElementById('gscore'+p+'-stihi');const esk=document.getElementById('gscore'+p+'-skupaj');const et=document.getElementById('tournament'+p);if(ek)ek.textContent=gameData.stihi.tocke_klici_igralec[p];if(es)es.textContent=gameData.stihi.tocke_stihov_igralec[p];if(esk)esk.textContent=gameData.stihi.tocke_skupaj_igralec[p];if(et)et.textContent=gameData.turneja.igralec_tocke[p]}}
+        updateTalon(){document.getElementById('talon').classList.toggle('visible',!gameData.igra.info_talon_zamenjan&&gameData.karte_talon.some(k=>k!==C.KARTA_NULL));for(let i=0;i<4;i++){const te=document.getElementById('talon'+i);if(te)te.style.display=(gameData.karte_talon[i]!==C.KARTA_NULL&&!gameData.igra.info_talon_zamenjan)?'block':'none'}}
+        updateScoreTable(){for(let p=0;p<4;p++){const ek=document.getElementById('gscore'+p+'-klic');const es=document.getElementById('gscore'+p+'-stihi');const esk=document.getElementById('gscore'+p+'-skupaj');const et=document.getElementById('gscore'+p+'-tocke');document.getElementById('gscore'+p+'-mesto').textContent=this.mesto_Igralca(p);if(ek)ek.textContent=gameData.stihi.tocke_klici_igralec[p];if(es)es.textContent=gameData.stihi.tocke_stihov_igralec[p];if(esk)esk.textContent=gameData.stihi.tocke_skupaj_igralec[p];if(et)et.textContent=gameData.turneja.ena_igra?0:gameData.turneja.igralec_tocke[p]}}
         Slike_Igralcev_Refresh(){for(let p=0;p<4;p++){const ai=document.getElementById('avatar-info-'+p);const sk=gameData.igra.igralec_je_v_skupini[p];if(ai){ai.classList.remove('skupina-zacel','skupina-drugi');if(sk===C.SKUPINA_ZACEL)ai.classList.add('skupina-zacel');else if(sk===C.SKUPINA_DRUGI)ai.classList.add('skupina-drugi')}}}
         Stihi_Slike_Refresh(){for(let p=0;p<4;p++){const se=document.getElementById('stih-indicator-'+p);if(se){let hw=false;for(let s=0;s<gameData.stihi.stevilo_stihov;s++){if(gameData.stihi.stih[s].igralec_pobral===p){hw=true;break}}if(hw)se.classList.add('visible');else se.classList.remove('visible')}}}
         updatePlayerIndicators(){for(let i=0;i<4;i++){const ind=document.getElementById('indicator-player'+i);if(i===gameData.igra.igralec_na_potezi)ind.classList.add('active');else ind.classList.remove('active')}}
@@ -1666,7 +2160,6 @@ h1 { color: #667eea; }
 .log-info { color: #0000cc; }
 .log-debug { color: #808080; font-size: 0.65em; }
 </style>
-    <link rel="stylesheet" href="fx.css">
 </head>
 <body>
 <h1>Šnop'c - Log</h1>
