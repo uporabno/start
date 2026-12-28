@@ -52,8 +52,10 @@ body:not(.retro) .btn:disabled,body:not(.retro) .btn[disabled]{background:linear
 body:not(.retro) .btn-sort,body:not(.retro) .btn-sort:hover{background:#efe9da}
 body:not(.retro) .btn-sort{padding:4px;box-shadow:0 0 0 1px var(--zlata),0 2px 4px rgba(0,0,0,.4)}
 body:not(.retro) .btn-sort img{width:24px;height:24px}
-.btn-sort .ikona-nova,body:not(.retro) .btn-sort .ikona-retro{display:none}
-body:not(.retro) .btn-sort .ikona-nova{display:block}
+
+/* stare ikone ostanejo v pogledu Retro, nove (iz Android različice) so v novem */
+body.retro .ikona-nova,body:not(.retro) .ikona-retro{display:none}
+body:not(.retro) .header-icon.ikona-nova{width:32px;height:32px}
 
 /* izbire na mizi */
 body:not(.retro) .btn-game-type:not(.suggested){background:var(--krem);border-color:var(--zlata);color:#175236}

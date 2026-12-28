@@ -9,7 +9,8 @@
 
 /* nagnjena okrogla miza z lesenim robom */
 .center-area{
-  transform:translateX(-50%) perspective(900px) rotateX(24deg);
+  /* 16px višje, ker nagib in debel spodnji rob mizo na videz spustita */
+  transform:translate(-50%,-16px) perspective(900px) rotateX(24deg);
   border:10px solid #6b4222;box-sizing:border-box;
   box-shadow:0 0 0 2px #3c230f,inset 0 0 55px rgba(0,0,0,.45),0 14px 0 #4a2c15,0 30px 40px rgba(0,0,0,.55);
 }
