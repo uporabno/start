@@ -1,0 +1,9 @@
+zacel0.wav             Začel boš ti.               Započet ćeš ti.
+zacel1.wav             Začel bo pingvin.           Započet će pingvin.
+zacel2.wav             Začela bo opica.            Započet će majmun.
+zacel3.wav             Začel bo medo.              Započet će medvjed.
+--
+mesanje.wav
+met.wav
+neuspeh.wav
+zmaga.wav

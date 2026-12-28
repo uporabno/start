@@ -1,0 +1,62 @@
+/* Lustik 2026: izgled kot v Android različici (filc, mahagonij, pergament).
+   Velja, ko je gumb Retro izklopljen. Samo barve: velikosti in položaji ostanejo iz osnovnega sloga
+   (izjema je okno z zmagovalcem, ki stoji nad mizo). */
+
+body:not(.retro){
+  --zlata:#c9a44c; --krem:#fff6dc; --list:#dfd8c6; --crta:#a59c86;
+  --les:url(images/razno/les.png),linear-gradient(180deg,#84492a,#4b2413);
+  --filc:url(images/razno/filc.png),radial-gradient(circle at 50% 50%,#2c7a54 0%,#124029 100%);
+  --pergament:linear-gradient(135deg,#fbf3dd,#e6d5ae);
+  --vdrto:inset 0 5px 6px -3px rgba(0,0,0,.4),inset 4px 0 5px -3px rgba(0,0,0,.25),0 0 0 1px #3a1c0e,0 1px 0 1px #b98a5e;
+  --obroba:inset 0 0 0 1.6px var(--zlata),0 6px 14px rgba(0,0,0,.5);
+}
+body:not(.retro),body:not(.retro) .game-board{background:#0b0c0f url(images/razno/karo.png)}
+body:not(.retro) .game-board{box-shadow:none}
+
+/* plošče */
+body:not(.retro) .controls,body:not(.retro) .controls-desno,body:not(.retro) .info-panel,body:not(.retro) .tournament-panel,body:not(.retro) .log-panel{background:var(--les);box-shadow:var(--obroba)}
+body:not(.retro) .player-area{background:var(--filc);box-shadow:var(--obroba)}
+body:not(.retro) .player-area.ne-igra{opacity:.45}
+body:not(.retro) .player-name{color:var(--krem)}
+body:not(.retro) .player-info{text-shadow:1px 1px 2px rgba(0,0,0,.6)}
+body:not(.retro) .player-avatar{background:#cfcbc0;border-color:#a9a496}
+body:not(.retro) .header-title{color:#f0d586;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+body:not(.retro) .controls-desno{color:#e8d9bd}
+
+/* tabeli */
+body:not(.retro) .game-board .game-info-table{background:var(--list);box-shadow:var(--vdrto)}
+body:not(.retro) .game-board .game-info-table td{border-color:var(--crta);color:#2b2620}
+body:not(.retro) .game-board .game-info-table tr.spacer td{border:none}
+body:not(.retro) .info-panel .game-info-table tr.zlata td{background:#e6cc85;color:#5e4300}
+
+body:not(.retro) .tournament-panel .game-info-table{position:relative;top:6px}
+
+/* dnevnik in nastavitve */
+body:not(.retro) .log-content,body:not(.retro) .settings-group{background:var(--pergament);box-shadow:var(--vdrto)}
+body:not(.retro) .log-debug{color:#77705f}
+body:not(.retro) .settings-title{color:#6b3a12;border-bottom-color:#c4ae80}
+body:not(.retro) .settings-panel input{accent-color:#1d6440}
+body:not(.retro) .input-small,body:not(.retro) .select-small{background:#fffaf0;border-color:#b79f70}
+
+/* gumbi */
+body:not(.retro) .btn{background:linear-gradient(180deg,#2f8259,#175236);color:var(--krem);box-shadow:inset 0 0 0 1px var(--zlata),0 2px 5px rgba(0,0,0,.35);animation:none}
+body:not(.retro) .btn:hover{background:linear-gradient(180deg,#39966a,#1d6440)}
+body:not(.retro) .btn-danger,body:not(.retro) #btnKonec{background:linear-gradient(180deg,#a83a30,#6e1c17)}
+body:not(.retro) .btn-danger:hover,body:not(.retro) #btnKonec:hover{background:linear-gradient(180deg,#bd463b,#81231d)}
+body:not(.retro) .btn.active{background:linear-gradient(180deg,#f0d586,#c9a44c);color:#3a2410}
+body:not(.retro) .btn.active img{filter:brightness(0) !important}
+body:not(.retro) .btn:disabled,body:not(.retro) .btn[disabled]{background:linear-gradient(180deg,#a68a76,#91745f) !important;color:#e2d6c8;opacity:1;box-shadow:inset 0 0 0 1px #a58f68}
+body:not(.retro) .btn-sort,body:not(.retro) .btn-sort:hover{background:#efe9da}
+body:not(.retro) .btn-sort{padding:4px;box-shadow:0 0 0 1px var(--zlata),0 2px 4px rgba(0,0,0,.4)}
+body:not(.retro) .btn-sort img{width:24px;height:24px}
+
+/* stare ikone ostanejo v pogledu Retro, nove (iz Android različice) so v novem */
+body.retro .ikona-nova,body:not(.retro) .ikona-retro{display:none}
+body:not(.retro) .header-icon.ikona-nova{width:32px;height:32px}
+
+
+/* okno z zmagovalcem nad sredino mize, da dnevnik ostane viden */
+body:not(.retro) #winOverlay .win-modal{left:-225px;background:rgba(241,244,250,.88)}
+
+/* karte na mizi z znaki: pergament na lesu */
+body:not(.retro) .kh-krog:not(:empty){padding:2px 1px;border-radius:4px;background:var(--list);color:#2b2620;box-shadow:0 0 0 1px #3a1c0e}

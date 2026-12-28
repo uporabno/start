@@ -1,0 +1,2 @@
+# bash skripte morajo imeti LF
+*.sh text eol=lf

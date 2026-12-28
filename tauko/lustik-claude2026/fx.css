@@ -1,0 +1,41 @@
+/* Lustik 2026: 3D miza in animacije kart (dodatek k slogu iz 2025) */
+
+/* igralna površina: klobučevina namesto sive */
+.game-board{
+  background:radial-gradient(ellipse at 50% 45%,#2f8a57 0%,#1d6440 55%,#0f3b26 100%);
+  box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 90px rgba(0,0,0,.45);
+}
+.player-area,.info-panel,.tournament-panel{box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7)}
+
+/* nagnjena okrogla miza z lesenim robom */
+.center-area{
+  /* 16px višje, ker nagib in debel spodnji rob mizo na videz spustita */
+  transform:translate(-50%,-16px) perspective(900px) rotateX(24deg);
+  border:10px solid #6b4222;box-sizing:border-box;
+  box-shadow:0 0 0 2px #3c230f,inset 0 0 55px rgba(0,0,0,.45),0 14px 0 #4a2c15,0 30px 40px rgba(0,0,0,.55);
+}
+.table-card .card{transition:none;border-radius:5px;overflow:visible;box-shadow:0 5px 8px rgba(0,0,0,.45)}
+.table-card .card-image{border-radius:5px}
+
+/* karte v roki */
+.player-you .card{border-radius:5px;box-shadow:0 3px 7px rgba(0,0,0,.35);transition:transform .18s cubic-bezier(.2,.8,.3,1.4),box-shadow .18s}
+.player-you .card:hover{transform:perspective(500px) translateY(-14px) rotateX(10deg) scale(1.1);box-shadow:0 16px 18px rgba(0,0,0,.45);z-index:5}
+.player-you .card.predlog{box-shadow:0 0 0 3px gold,0 4px 10px rgba(0,0,0,.4)}
+.player-you .card.ne-sme:hover{transform:none}
+.card.fx-hidden,.table-card .card.fx-hidden{visibility:hidden}
+.card.fx-deny{animation:fx-deny .35s}
+@keyframes fx-deny{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+/* leteče karte (plast nad stranjo) */
+#fx-layer{position:fixed;inset:0;pointer-events:none;z-index:500;overflow:hidden}
+.fx-card,.fx-shadow{position:absolute;left:0;top:0;will-change:transform}
+.fx-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
+.fx-face{position:absolute;inset:0;width:100%;height:100%;border-radius:7%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 0 0 1px rgba(0,0,0,.25);background:#fff}
+.fx-back{transform:rotateY(180deg)}
+.fx-shadow{border-radius:10%;background:#000;filter:blur(7px)}
+.fx-card.fx-win .fx-face{box-shadow:0 0 0 3px #ffd84a,0 0 26px 8px rgba(255,216,74,.85)}
+
+.stih-indicator{box-shadow:2px 2px 0 #7a1020,4px 4px 0 #56101a,0 6px 12px rgba(0,0,0,.5)}
+.stih-indicator.fx-bump{animation:fx-bump .4s}
+@keyframes fx-bump{40%{transform:scale(1.3) rotate(-8deg)}}
