@@ -354,7 +354,7 @@
                 </div>
             </div>
             <div class="controls-desno">
-                <div style="flex: 1; text-align: center;"><span>Copyright &#169; 2008-2025 Tauko</span></div>
+                <div style="flex: 1; text-align: center;"><span>Copyright &#169; 2008-2026 Tauko</span></div>
                 <div style="display: flex; gap: 10px;">
                 <button id="btnNormalnaVelikost" class="btn btn-secondary btn-sm" title="Fiksna velikost" style="padding:4px 8px;"><img src="images/razno/window-normal.png" alt="Fiksna velikost" style="width:16px;height:16px;filter:brightness(0) invert(1);"></button>
                 <button id="btnPrilagodiEkranu" class="btn btn-secondary btn-sm" title="Prilagodi oknu" style="padding:4px 8px;"><img src="images/razno/window-max.png" alt="Prilagodi oknu" style="width:16px;height:16px;filter:brightness(0) invert(1);"></button>
@@ -667,7 +667,7 @@
                 </div>
                 <div class="about-right">
                     <img src="images/icon/tauko-title.png" alt="Tauko">
-                    <div class="about-copyright">Copyright © 2008-2025 Tauko</div>
+                    <div class="about-copyright">Copyright © 2008-2026 Tauko</div>
                     <a href="mailto:slavko.mervar@gmail.com" class="about-email">slavko.mervar@gmail.com</a>
                 </div>
             </div>
@@ -685,7 +685,7 @@
             <div class="help-header">
                 <img src="images/icon/snopc.png" alt="Logo" class="help-logo">
                 <h1>Šnop'c</h1>
-                <p class="help-copyright">Copyright © 2008-2025 Tauko</p>
+                <p class="help-copyright">Copyright © 2008-2026 Tauko</p>
             </div>
             <div class="help-content">
                 <div class="help-intro">
@@ -728,7 +728,7 @@
                 </ul>
 
                 <h3>Turneja</h3>
-                <p>Ponavadi se igra do 25 točk. Kdor pride do 25 točk, zapusti igro kot zmagovalec. Ko ostaneta le dva igralca, se pomerita s finalno igro. Kdor zmaga, zapusti igro. Edini, ki pa ostane v igri je poraženec in dobi bunko.</p>
+                <p>Ponavadi se igra do 25 točk. Kdor pride do 25 točk, zapusti igro kot zmagovalec. Ko ostaneta le dva igralca, se pomerita s finalno igro. Kdor zmaga, zapusti igro. Če turnejo zapustiš ti, računalniki igrajo sami do konca. Edini, ki pa ostane v igri je poraženec in dobi bunko.</p>
 
                 <p class="help-footer"><em>Želim vam obilo uspeha pri igranju.</em></p>
 
@@ -2030,8 +2030,8 @@
             const glavni=this.igra_Brez_Aduta()?g.tip_igre_predlagal:g.igralec_rufa;
             this.playSound(g.tip_igre!==C.IGRA_TIP_3&&!wrs.includes(glavni)?'soundNeuspeh':'soundZmaga');
             document.getElementById('winTitle').textContent=wrs.length===1?'Zmagovalec:':wrs.length===2?'Zmagovalca:':'Zmagovalci:';
-            const izid=document.getElementById('winIzid'),zmagal=wrs.includes(0);
-            izid.textContent=zmagal?'Zmagal si!':'Izgubil si';
+            const izid=document.getElementById('winIzid'),zmagal=wrs.includes(0),igram=g.igralec_igra[0];
+            izid.textContent=!igram?'':zmagal?'Zmagal si!':'Izgubil si';
             izid.classList.toggle('izguba',!zmagal);
             const imena=a=>a.map(i=>gameData.nastavitve.igralec_ime[i]).join(', '),pike=a=>a.reduce((v,i)=>v+st.tocke_skupaj_igralec[i],0);
             document.getElementById('winPike').textContent=this.igra_Brez_Aduta()?'':'Pike: '+imena(wrs)+' '+pike(wrs)+' · '+imena(nasprotniki)+' '+pike(nasprotniki);
@@ -2040,6 +2040,8 @@
             document.getElementById('winPoints').textContent='Osvojene točke: '+opis;
             document.getElementById('winTurneja').textContent=gameData.turneja.ena_igra?'':this.obdelaj_Turnejo(wrs,pt);
             this.winOverlay.classList.add('active');
+            // računalniki igrajo naprej sami, ko igralec 0 turnejo že zapusti
+            if(!igram&&gameData.turneja.stevilo_igralcev_trenutno>=2)this.pozneje(()=>{if(this.winOverlay.classList.contains('active'))document.getElementById('btnNextGame').click()},4000);
         }
         data_Stihi_Dodaj_Igralcu_Klic(p,v){gameData.stihi.tocke_klici_igralec[p]+=v;this.data_Stihi_Osvezi_Skupne_Tocke_Igralca(p)}
         data_Stihi_Dodaj_Igralcu_Tocke_Stiha_Igralca(p,v){gameData.stihi.tocke_stihov_igralec[p]+=v;this.data_Stihi_Osvezi_Skupne_Tocke_Igralca(p)}
@@ -2234,7 +2236,7 @@ ${logContent.innerHTML}
             copyright.style.color = '#666';
             copyright.style.fontWeight = 'bold';
             copyright.style.marginTop = '5px';
-            copyright.textContent = 'Copyright © 2008-2025 Tauko';
+            copyright.textContent = 'Copyright © 2008-2026 Tauko';
             welcome.appendChild(copyright);
             
             const email = document.createElement('div');
