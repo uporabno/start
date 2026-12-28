@@ -60,9 +60,11 @@
         .info-panel .no-border .section-title { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
         .info-panel .adut-display { font-size: 1.575em; padding: 0; line-height: 1; display: flex; align-items: center; }
         .info-panel #gameTypeDisplay { padding: 0; font-size: 0.9em; font-weight: bold; min-height: 1.2em; height: 1.2em; }
-        .info-panel .game-info-table { margin-top: 16px; }
+        .info-panel .game-info-table { margin-top: 0; }
+        #izbralDisplay { height: 14px; line-height: 14px; margin-top: -1px; font-size: 0.68em; color: #555; text-align: right; white-space: nowrap; }
         .info-panel .game-info-table th, .info-panel .game-info-table td { padding: 0px 5px 0px 3px; font-size: 0.65em; line-height: 1; text-align: right; }
         .info-panel .game-info-table th { text-align: center; padding-right: 2px; border: none; background: transparent; }
+        .info-panel .game-info-table tr.zlata td { color: #856100; background: #fff3cc; }
         .info-panel .game-info-table tr.spacer td { padding: 2px 0; }
         .info-panel .mini-avatar { width: 21px; height: 21px; vertical-align: middle; }
         .player-left { left: 10px; top: 237px; transform: none; flex-direction: row; height: 340px; width: 221px; gap: 10px; padding: 10px 5px 10px 10px; overflow: hidden; }
@@ -315,7 +317,8 @@
         .btn-success { background: linear-gradient(90deg, #27ae60 0%, #2ecc71 50%, #27ae60 100%); color: white; padding: 12px 30px; font-size: 1.1em; }
         .btn-success:hover { background: linear-gradient(90deg, #2ecc71 0%, #27ae60 50%, #2ecc71 100%); }
         /* Win modal CSS */
-        .win-modal { min-width: 500px; text-align: center; padding: 30px; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+        .win-modal { min-width: 500px; text-align: center; padding: 30px; background: linear-gradient(135deg, rgba(245,247,250,0.9) 0%, rgba(195,207,226,0.86) 100%); border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+        #winOverlay { background-color: rgba(0,0,0,0.15); }
         .win-modal h2 { margin-bottom: 12px; font-size: 2.2em; color: #27ae60; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
         .win-message { font-size: 1.3em; font-weight: bold; margin-bottom: 15px; color: #2e59d9; }
         .win-points { font-size: 1.2em; margin-bottom: 12px; color: #555; }
@@ -336,8 +339,9 @@
         }
     </style>
     <link rel="stylesheet" href="fx.css">
+    <link rel="stylesheet" href="les.css">
 </head>
-<body>
+<body class="retro">
     <div class="container">
         <div class="controls-wrapper">
             <div class="controls" id="area-meni">
@@ -356,6 +360,7 @@
             <div class="controls-desno">
                 <div style="flex: 1; text-align: center;"><span>Copyright &#169; 2008-2026 Tauko</span></div>
                 <div style="display: flex; gap: 10px;">
+                <button id="btnRetro" class="btn btn-secondary active" title="Vklopi ali izklopi stari izgled">Retro</button>
                 <button id="btnNormalnaVelikost" class="btn btn-secondary btn-sm" title="Fiksna velikost" style="padding:4px 8px;"><img src="images/razno/window-normal.png" alt="Fiksna velikost" style="width:16px;height:16px;filter:brightness(0) invert(1);"></button>
                 <button id="btnPrilagodiEkranu" class="btn btn-secondary btn-sm" title="Prilagodi oknu" style="padding:4px 8px;"><img src="images/razno/window-max.png" alt="Prilagodi oknu" style="width:16px;height:16px;filter:brightness(0) invert(1);"></button>
                 </div>
@@ -490,7 +495,7 @@
                         <img src="images/players/krtko.png" alt="Bober" class="player-avatar">
                         <div class="player-name">Bober</div>
                     </div>
-                    <button class="btn-sort" id="btnPresortirajPlayer" title="Sort"><img src="images/razno/presortiraj.png" alt="Sort"></button>
+                    <button class="btn-sort" id="btnPresortirajPlayer" title="Sort"><img src="images/razno/presortiraj.png" alt="Sort" class="ikona-retro"><img src="images/razno/sortiraj.svg" alt="Sort" class="ikona-nova"></button>
                     <div class="player-cards" id="cards-player0"></div>
                     <div class="player-indicator" id="indicator-player0"></div>
                     <div class="stih-indicator" id="stih-indicator-0"></div>
@@ -504,6 +509,7 @@
                         <div class="section-title">Igra:</div>
                         <div id="gameTypeDisplay"></div>
                     </div>
+                    <div id="izbralDisplay"></div>
                     <div class="info-panel-section no-border">
                         <table class="game-info-table">
                             <thead>
@@ -520,8 +526,8 @@
                                 <tr><td>Klic</td><td id="gscore0-klic">0</td><td id="gscore1-klic">0</td><td id="gscore2-klic">0</td><td id="gscore3-klic">0</td></tr>
                                 <tr><td>Skupaj</td><td id="gscore0-skupaj">0</td><td id="gscore1-skupaj">0</td><td id="gscore2-skupaj">0</td><td id="gscore3-skupaj">0</td></tr>
                                 <tr class="spacer"><td colspan="5"></td></tr>
-                                <tr><td>Točke</td><td id="gscore0-tocke">0</td><td id="gscore1-tocke">0</td><td id="gscore2-tocke">0</td><td id="gscore3-tocke">0</td></tr>
-                                <tr><td>Mesto</td><td id="gscore0-mesto">-</td><td id="gscore1-mesto">-</td><td id="gscore2-mesto">-</td><td id="gscore3-mesto">-</td></tr>
+                                <tr class="zlata"><td>Točke</td><td id="gscore0-tocke">0</td><td id="gscore1-tocke">0</td><td id="gscore2-tocke">0</td><td id="gscore3-tocke">0</td></tr>
+                                <tr class="zlata"><td>Mesto</td><td id="gscore0-mesto">-</td><td id="gscore1-mesto">-</td><td id="gscore2-mesto">-</td><td id="gscore3-mesto">-</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -563,7 +569,7 @@
             <div class="settings-group settings-group-full">
                 <div class="settings-title">Ostalo</div>
                 <div class="settings-row">
-                    <label class="checkbox-label"><input type="checkbox" id="chkPrikazujLog"> Prikazuj cel log</label>
+                    <label class="checkbox-label"><input type="checkbox" id="chkPrikazujLog" checked> Prikazuj cel log</label>
                     <button id="btnShraniLog" class="btn btn-small btn-secondary">Shrani log</button>
                     <button id="btnPocistiLog" class="btn btn-small btn-secondary">Počisti log</button>
                 </div>
@@ -1175,6 +1181,7 @@
             document.getElementById('btnPomoc').addEventListener('click',()=>this.helpModal.classList.add('active'));
             document.getElementById('btnVizitka').addEventListener('click',()=>this.aboutModal.classList.add('active'));
             document.getElementById('btnNormalnaVelikost').addEventListener('click',()=>this.normalnaVelikost());
+            document.getElementById('btnRetro').addEventListener('click',e=>e.currentTarget.classList.toggle('active',document.body.classList.toggle('retro')));
             document.getElementById('btnPrilagodiEkranu').addEventListener('click',()=>this.prilagodiEkranu());
             document.getElementById('sliderSpeed').addEventListener('input',(e)=>{
                 const val = e.target.value / 1000;
@@ -1278,6 +1285,7 @@
             for(const id of ['gameTypeSelection','trumpSelectionOverlay','kontraModal','talonModal','koncajIgroOverlay','winOverlay'])document.getElementById(id).classList.remove('active');
             document.getElementById('adutDisplay').textContent='';
             document.getElementById('gameTypeDisplay').textContent='';
+            this.osvezi_Izbral();
             this.hidePuscice();
             for(let i=0;i<4;i++)this.hidePlayerIndicator(i);
             this.updateDisplay();
@@ -1575,6 +1583,7 @@
                 this.gameTypeEl.textContent=utils.get_Opis_Igre(ti);
                 this.gameTypeEl.parentElement.classList.add('active');
                 document.getElementById('gameTypeDisplay').textContent=utils.get_Opis_Igre(ti);
+                this.osvezi_Izbral();
             }
 
             // Nadaljuj z naslednjim igralcem
@@ -1597,6 +1606,12 @@
 
             // Počakaj malo, potem nadaljuj z naslednjim
             this.pozneje(() => this.askForGameType(gameData.igra.igralec_na_potezi), 500);
+        }
+        // Kdo je izbral igro; če ni navadna, tudi kdo je rufal.
+        osvezi_Izbral(){
+            const g=gameData.igra,ime=gameData.nastavitve.igralec_ime;
+            document.getElementById('izbralDisplay').textContent=g.tip_igre===C.NULL?'':
+                'izbral: '+ime[g.tip_igre_predlagal]+(g.tip_igre===C.IGRA_TIP_3?'':' · rufal: '+ime[g.igralec_rufa]);
         }
         finishGameTypeSelection(){
             // Igra je izbrana, določi kdo začne igrati
@@ -2039,9 +2054,13 @@
             this.showWinners(wrs);
             document.getElementById('winPoints').textContent='Osvojene točke: '+opis;
             document.getElementById('winTurneja').textContent=gameData.turneja.ena_igra?'':this.obdelaj_Turnejo(wrs,pt);
-            this.winOverlay.classList.add('active');
-            // računalniki igrajo naprej sami, ko igralec 0 turnejo že zapusti
-            if(!igram&&gameData.turneja.stevilo_igralcev_trenutno>=2)this.pozneje(()=>{if(this.winOverlay.classList.contains('active'))document.getElementById('btnNextGame').click()},4000);
+            document.getElementById('btnNextGame').textContent=gameData.turneja.ena_igra?'Še eno igro':gameData.turneja.stevilo_igralcev_trenutno<2?'V redu':'Naprej';
+            // sekundo premora, da se vidi, kako se je končalo
+            this.pozneje(()=>{
+                this.winOverlay.classList.add('active');
+                // računalniki igrajo naprej sami, ko igralec 0 turnejo že zapusti
+                if(!igram&&gameData.turneja.stevilo_igralcev_trenutno>=2)this.pozneje(()=>{if(this.winOverlay.classList.contains('active'))document.getElementById('btnNextGame').click()},4000);
+            },1000);
         }
         data_Stihi_Dodaj_Igralcu_Klic(p,v){gameData.stihi.tocke_klici_igralec[p]+=v;this.data_Stihi_Osvezi_Skupne_Tocke_Igralca(p)}
         data_Stihi_Dodaj_Igralcu_Tocke_Stiha_Igralca(p,v){gameData.stihi.tocke_stihov_igralec[p]+=v;this.data_Stihi_Osvezi_Skupne_Tocke_Igralca(p)}
