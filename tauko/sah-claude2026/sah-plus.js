@@ -329,6 +329,11 @@
         return { v: 2, moves: this.chess.history(), mode: this.gameMode, names: this.playerNames, difficulty: this.difficulty };
     };
     G.autosave = function () {
+        if (this.unfinished) {                    // prazna nova igra ne sme prepisati zadnje shranjene
+            if (!this.chess.history().length) return;
+            this.unfinished = false;
+            if (this.btnContinue) this.btnContinue.remove();
+        }
         try { localStorage.setItem(SAVE, JSON.stringify(this.state())); } catch (e) { /* polna shramba */ }
     };
     G.restore = function (s) {
@@ -391,6 +396,9 @@
     G.init = function () {
         this.redoStack = [];
         this.hintOn = false;
+        let saved = null; // preden jo prepiše nova igra
+        try { saved = JSON.parse(localStorage.getItem(SAVE)); } catch (e) { localStorage.removeItem(SAVE); }
+        this.unfinished = !!(saved && saved.moves && saved.moves.length);
         orig.init.call(this);
 
         const hint = $('btnHint');
@@ -414,9 +422,13 @@
 
         this.updateButtons();
         this.showNames();
-        try {
-            const saved = JSON.parse(localStorage.getItem(SAVE));
-            if (saved && saved.moves.length) this.restore(saved);
-        } catch (e) { localStorage.removeItem(SAVE); }
+        // ob odprtju je vedno nova igra; zadnja nedokončana se nadaljuje samo na gumb, dokler ne narediš poteze
+        if (this.unfinished) {
+            button('Nadaljuj', 'Nadaljuj zadnjo igro', b => {
+                b.remove();
+                try { this.restore(saved); } catch (e) { localStorage.removeItem(SAVE); }
+            });
+            this.btnContinue = hint.parentElement.lastElementChild;
+        }
     };
 })();
