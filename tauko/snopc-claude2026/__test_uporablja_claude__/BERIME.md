@@ -1,6 +1,6 @@
 # Testi spletne igre Šnop'c 2026
 
-**Mapa je samo za testiranje, igra je ne potrebuje.** Rabi jo Claude, da po spremembi igre preveri, ali vse deluje.
+**Mapa je samo za testiranje, igra je ne potrebuje.** Z njo se po spremembi igre preveri, ali vse deluje.
 
 Skripte preberejo `../index.html` in naredijo testne kopije v tej mapi (Git Bash, nem Chrome brez okna).
 

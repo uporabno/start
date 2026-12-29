@@ -1202,7 +1202,7 @@
                     </div>
                     <div class="dialog-row">
                         <span class="dialog-label-inline">Ime črnega igralca:</span>
-                        <input type="text" class="dialog-input" id="blackName" value="Claude Ziggurat" disabled>
+                        <input type="text" class="dialog-input" id="blackName" value="Ziggurat" disabled>
                     </div>
                 </div>
                 <div class="dialog-field">
@@ -1348,7 +1348,7 @@
                 this.gameMode = 'pvc';  // Igralec (beli) vs. Računalnik (črni)
                 this.playerNames = {
                     white: 'Igralec',
-                    black: 'Claude Ziggurat'
+                    black: 'Ziggurat'
                 };
                 this.difficulty = 3;  // Privzeta težavnost: Level 3
 
@@ -1545,19 +1545,19 @@
                     case 'pvc': // Player vs. Computer
                         whiteInput.value = 'Igralec';
                         whiteInput.disabled = false;
-                        blackInput.value = 'Claude Ziggurat';
+                        blackInput.value = 'Ziggurat';
                         blackInput.disabled = true;
                         break;
                     case 'cvp': // Computer vs. Player
-                        whiteInput.value = 'Claude Ziggurat';
+                        whiteInput.value = 'Ziggurat';
                         whiteInput.disabled = true;
                         blackInput.value = 'Igralec';
                         blackInput.disabled = false;
                         break;
                     case 'cvc': // Computer vs. Computer
-                        whiteInput.value = 'Claude Ziggurat';
+                        whiteInput.value = 'Ziggurat';
                         whiteInput.disabled = true;
-                        blackInput.value = 'Claude Ziggurat';
+                        blackInput.value = 'Ziggurat';
                         blackInput.disabled = true;
                         break;
                 }
