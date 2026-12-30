@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Snežna pošta</title>
+<style>
+  html,body{margin:0;height:100%;background:#1b1440;color:#d8d8e8;font:16px/1.4 "Courier New",monospace;overflow:hidden;touch-action:none}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  canvas{width:min(100vw,133.33vh);max-height:100vh;aspect-ratio:4/3;image-rendering:pixelated;display:block}
+  #dotik{display:none;position:fixed;inset:auto 0 0 0;justify-content:space-between;padding:12px;gap:8px}
+  #dotik button{flex:1;height:64px;font:bold 22px monospace;color:#fff;background:#3b2f7acc;border:2px solid #8f86d8;border-radius:8px}
+  @media (pointer:coarse){#dotik{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="c" width="320" height="240" aria-label="Snežna pošta, smučarska igra"></canvas>
+<div id="dotik">
+  <button data-t="levo" aria-label="Levo">◀</button><button data-t="desno" aria-label="Desno">▶</button>
+  <button data-t="zavora">ZAVRI</button><button data-t="met">VRZI</button>
+</div>
+<script>
+'use strict';
+/* SNEŽNA POŠTA: izvirna igra v slogu Commodora Plus/4.
+   Smučar raznaša pakete po gorskih kočah, za njim pa drsi plaz. */
+const W = 320, H = 240, cv = document.getElementById('c'), g = cv.getContext('2d');
+const B = {sneg:'#dfe6f4', senca:'#b4c2e4', modra:'#4a55c8', temna:'#1b1440', zel:'#1f7a3c', zel2:'#3fae55', rjava:'#7a4a22', rjava2:'#a8703a',
+           rdeca:'#c8372f', rumena:'#ecd84a', crna:'#101018', siva:'#8088a0', koza:'#eab68a', bela:'#ffffff', oranz:'#e08a2c'};
+// ime, dolžina, hitrost, gostota ovir, koč, potrebnih dostav, hitrost plazu
+const PROGE = [
+  ['VAŠKA POT', 5200, 105, .9, 9, 4, 66], ['SMREKOV GOZD', 6400, 118, 1.35, 11, 6, 76], ['LEDENI ŽLEB', 7400, 132, 1.5, 12, 7, 88],
+  ['VOLČJA GLOBEL', 8400, 142, 1.8, 14, 9, 97], ['NOČNA IZMENA', 9200, 152, 2, 15, 10, 106], ['VRH VIHARJA', 10400, 164, 2.3, 17, 12, 116]];
+
+/* ---------- sličice (vsak znak ena točka) ---------- */
+const BAR = {r:B.rdeca, m:B.modra, k:B.koza, c:B.crna, y:B.rumena, z:B.zel, Z:B.zel2, j:B.rjava, J:B.rjava2, s:B.siva, b:B.bela, n:B.senca, o:B.oranz};
+function slika(vr){
+  const k = document.createElement('canvas'); k.width = Math.max(...vr.map(v => v.length)); k.height = vr.length;
+  const x = k.getContext('2d');
+  vr.forEach((v, j) => [...v].forEach((c, i) => { if (BAR[c]) { x.fillStyle = BAR[c]; x.fillRect(i, j, 1, 1); } }));
+  return k;
+}
+const zrcali = v => v.map(r => [...r.padEnd(16)].reverse().join(''));
+const NARAVNOST = ['      yyyy', '     yyyyyy', '     cccccc', '     kkkkkk', '      kkkk', '    oommmmoo', '   oommmmmmoo', '  o ommmmmmo o', ' s  jjmmmmjj  s',
+  ' s  jjmmmmjj  s', 's   ccc ccc   s', '    ccc ccc', '    ccc ccc', '     cc cc', '     rr rr', '     rr rr', '     rr rr', '     rr rr'];
+const ZAVOJ = ['       yyyy', '      yyyyyy', '      cccccc', '      kkkkkk', '       kkkk', '     oommmmoo', '    oommmmmoo', '   o jjmmmmo o', '  s  jjmmmm   s',
+  '  s  ccccc     s', ' s  cccccc', '    cccccc', '    ccccc   r', '    ccc   rr', '   rrc  rrr', '  rr  rrr', ' rr rrr', 'r rr'];
+const PADEC = ['', '', '', '   s       r', '    s     rr', '  yyy s  rr  r', ' yyyyy   r  rr', ' ckkkommmcccr', '  kkkommmcccc', '   k oommccc', '  s   oo  rr', ' s   o   rr', 's       rr', '       r'];
+const S = {
+  naprej: slika(NARAVNOST), levo: slika(ZAVOJ), desno: slika(zrcali(ZAVOJ)), padec: slika(PADEC),
+  smreka: slika(['         b', '        bZb', '        ZZz', '       bZZzb', '      ZZZZzz', '     bbZZZzzb', '      ZZZZzz', '     ZZZZZzzz', '   bbZZZZZzzzb', '     ZZZZZzz', '    ZZZZZZzzz',
+    '   ZZZZZZZzzzz', ' bbZZZZZZZzzzzb', '   ZZZZZZZzzz', '  ZZZZZZZZzzzz', ' ZZZZZZZZZzzzzz', 'bbbZZZZZZzzzzbbb', '       Jjj', '       Jjj', '     nnnnnnn']),
+  skala: slika(['     bbbb', '   bbsssbb', '  bssssssss', ' sssssscccs', ' ssssscccccs', 'sssscccccccs', 'nnnnnnnnnnnnn']),
+  stor: slika(['  bbbbb', ' JJJJJJJ', ' JjjJjjJ', ' jjjjjjj', ' jjjjjjj', 'nnnnnnnnn']),
+  paket: slika(['JJrJJ', 'JJrJJ', 'rrrrr', 'JJrJJ', 'JJrJJ']),
+  koca: slika(['            bbbbbb', '         bbbbbbbbbbbb', '      bbbbbbbbbbbbbbbbbb', '   bbbbbbbbbbbbbbbbbbbbbbbb', ' bbbbbbbbbbbbbbbbbbbbbbbbbbbb', '  rrrrrrrrrrrrrrrrrrrrrrrrrr', '   JJJJJJJJJJJJJJJJJJJJJJJJ', '   jjjjjjjjjjjjjjjjjjjjjjjj',
+    '   JJyyyyJJJJJJJJJJJJyyyyJJ', '   jjycycjjjjcccccjjjycycjj', '   JJyyyyJJJJcccccJJJyyyyJJ', '   jjycycjjjjccyccjjjycycjj', '   JJyyyyJJJJcccccJJJyyyyJJ', '   jjjjjjjjjjcccccjjjjjjjjj', '   JJJJJJJJJJcccccJJJJJJJJJ', '  nnnnnnnnnnnnnnnnnnnnnnnnnnn']),
+};
+const krog = (x, y, r, b) => { g.fillStyle = b; for (let j = -r; j <= r; j++) { const d = Math.sqrt(r*r - j*j) | 0; g.fillRect(x - d | 0, y + j | 0, 2*d + 1, 1); } };
+function pis(t, x, y, b = B.crna, v = 8, sr = false){
+  g.font = `bold ${v}px "Courier New",monospace`; g.textBaseline = 'top'; g.textAlign = sr ? 'center' : 'left'; g.fillStyle = b; g.fillText(t, x | 0, y | 0);
+}
+
+/* ---------- zvok ---------- */
+let zv = null, glasno = true;
+function ton(f, d, tip = 'square', v = .05, kdaj = 0, f2 = f){
+  if (!zv || !glasno) return;
+  const o = zv.createOscillator(), a = zv.createGain(), t = zv.currentTime + kdaj;
+  o.type = tip; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t + d);
+  a.gain.setValueAtTime(v, t); a.gain.setValueAtTime(v, t + d*.7); a.gain.linearRampToValueAtTime(0, t + d);
+  o.connect(a).connect(zv.destination); o.start(t); o.stop(t + d);
+}
+const ZV = { met: () => ton(300, .09, 'square', .04, 0, 700), dostava: () => [523, 659, 880].forEach((f, i) => ton(f, .09, 'square', .05, i*.08)),
+  padec: () => ton(260, .4, 'sawtooth', .07, 0, 50), konec: () => [392, 330, 262, 196].forEach((f, i) => ton(f, .2, 'square', .05, i*.2)),
+  cilj: () => [392, 523, 659, 784, 659, 1047].forEach((f, i) => ton(f, .13, 'square', .05, i*.12)) };
+// izvirna spremljava, 16 korakov
+const BAS = [131,0,196,0,131,0,196,0,110,0,165,0,147,0,196,0], MEL = [523,0,587,659,0,784,0,659,440,0,523,0,587,0,494,0];
+let korak = 0, takt = 0;
+function glasba(dt){
+  takt -= dt; if (takt > 0) return; takt += .14;
+  if (BAS[korak & 15]) ton(BAS[korak & 15], .1, 'triangle', .06);
+  if (korak & 32 && MEL[korak & 15]) ton(MEL[korak & 15], .09, 'square', .018);
+  korak++;
+}
+
+/* ---------- stanje ---------- */
+let stanje = 'naslov', cas = 0, izbrana = 0, st;
+let odprto = 1, rekord = 0;
+try { odprto = +localStorage.getItem('sneznaposta.odprto') || 1; rekord = +localStorage.getItem('sneznaposta.rekord') || 0; } catch (e) {}
+const shrani = () => { try { localStorage.setItem('sneznaposta.odprto', odprto); localStorage.setItem('sneznaposta.rekord', rekord); } catch (e) {} };
+const tipke = {};
+/** Naključje s semenom: proga je vsakič enaka. */
+const sejalec = s => () => (s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x6d2b79f5 | 0, ((s ^ s >>> 13) >>> 0) / 4294967296);
+/** Sredina poti na višini y. */
+const pot = (n, y) => W/2 + Math.sin(y/310 + n)*46 + Math.sin(y/127 + n*2)*18;
+
+function zacni(n, tock = 0, zivljenj = 3){
+  const [, dol, , gost, koc] = PROGE[n], r = sejalec(n*977 + 13), ovire = [], koce = [];
+  for (let i = 0; i < koc; i++){
+    const y = 420 + i*(dol - 700)/koc + r()*60, s = r() < .5 ? -1 : 1;
+    koce.push({x: pot(n, y) + s*(76 + r()*14), y, s, dobila: false});
+  }
+  for (let y = 260; y < dol - 120; y += 46/gost){
+    const s = pot(n, y), blizu = r() < .3, x = blizu ? s + (r() - .5)*110 : s + (r() < .5 ? -1 : 1)*(66 + r()*90);
+    if (x < 6 || x > W - 6 || koce.some(k => Math.abs(k.y - y) < 34 && Math.abs(k.x - x) < 44)) continue;
+    const zadnja = ovire[ovire.length - 1];
+    if (blizu && zadnja && zadnja.blizu && y - zadnja.y < 60) continue;      // na poti ostane prehod
+    ovire.push({x, y, blizu, v: blizu ? (r() < .5 ? 'skala' : 'stor') : 'smreka'});
+  }
+  st = {n, x: W/2, y: 60, v: 0, vx: 0, plaz: -170, ovire, koce, paketi: [], delci: [], sledi: [], dostav: 0, tock, zivljenj, padec: 0, neranljiv: 0, stran: 1, niz: 0, napis: '', napisT: 0};
+  stanje = 'igra'; cas = 0;
+}
+const napis = t => { st.napis = t; st.napisT = 1.3; };
+
+function vrzi(){
+  if (stanje !== 'igra' || st.padec > 0 || st.paketi.length > 2) return;
+  // paket leti na stran najbližje koče pred smučarjem
+  const k = st.koce.filter(k => !k.dobila && k.y > st.y - 30 && k.y < st.y + 150).sort((a, b) => a.y - b.y)[0];
+  const s = k ? Math.sign(k.x - st.x) : st.stran;
+  st.paketi.push({x: st.x, y: st.y, vx: s*185, vy: st.v*.62, t: 0}); ZV.met();
+}
+function padi(){
+  st.padec = 1; st.v = 0; st.vx = 0; st.niz = 0; st.zivljenj--; ZV.padec();
+  for (let i = 0; i < 16; i++) st.delci.push({x: st.x, y: st.y, vx: (Math.random() - .5)*120, vy: (Math.random() - .7)*90, t: .6});
+}
+function izgubi(razlog){ stanje = 'konec'; st.razlog = razlog; cas = 0; ZV.konec(); if (st.tock > rekord) { rekord = st.tock; shrani(); } }
+
+function igraj(dt){
+  const [, dol, vmax, , , treba, vplaz] = PROGE[st.n];
+  if (st.padec > 0) { st.padec -= dt; if (st.padec <= 0) { if (st.zivljenj <= 0) return izgubi('PREVEČ PADCEV'); st.neranljiv = 1.6; } }
+  else {
+    const s = (tipke.desno ? 1 : 0) - (tipke.levo ? 1 : 0); if (s) st.stran = s;
+    st.vx += (s*150 - st.vx)*Math.min(1, dt*7);
+    const cilj = tipke.zavora ? vmax*.4 : tipke.hitro ? vmax*1.25 : vmax;
+    st.v += (cilj*(s ? .9 : 1) - st.v)*Math.min(1, dt*1.8);
+    st.x = Math.max(10, Math.min(W - 10, st.x + st.vx*dt)); st.y += st.v*dt;
+    st.sledi.push([st.x, st.y]); if (st.sledi.length > 70) st.sledi.shift();
+  }
+  st.neranljiv -= dt; st.napisT -= dt;
+  st.plaz += vplaz*dt; st.plaz = Math.max(st.plaz, st.y - 330);
+  if (st.plaz > st.y - 14) return izgubi('UJEL TE JE PLAZ');
+  if (st.padec <= 0 && st.neranljiv <= 0) for (const o of st.ovire)
+    if (Math.abs(o.y - st.y) < 7 && Math.abs(o.x - st.x) < (o.v === 'smreka' ? 8 : 10)) { padi(); break; }
+  for (const p of st.paketi){
+    p.t += dt; p.x += p.vx*dt; p.y += p.vy*dt;
+    const k = st.koce.find(k => !k.dobila && Math.abs(k.x - p.x) < 17 && Math.abs(k.y - 8 - p.y) < 24);
+    if (k) { k.dobila = true; p.t = 9; st.dostav++; st.niz++; const t = 100*Math.min(5, st.niz); st.tock += t; napis(`+${t}`); ZV.dostava(); }
+  }
+  st.paketi = st.paketi.filter(p => p.t < .9 && p.x > -8 && p.x < W + 8);
+  for (const k of st.koce) if (!k.dobila && !k.mimo && k.y < st.y - 45) { k.mimo = true; st.niz = 0; }
+  for (const d of st.delci) { d.x += d.vx*dt; d.y += d.vy*dt; d.t -= dt; }
+  st.delci = st.delci.filter(d => d.t > 0);
+  if (st.y > dol){
+    st.uspeh = st.dostav >= treba; st.dodatek = st.uspeh ? Math.round((st.y - st.plaz)/2)*5 + st.zivljenj*200 : 0; st.tock += st.dodatek;
+    if (st.uspeh) { odprto = Math.max(odprto, Math.min(PROGE.length, st.n + 2)); ZV.cilj(); } else ZV.konec();
+    if (st.tock > rekord) rekord = st.tock;
+    shrani(); stanje = 'cilj'; cas = 0;
+  }
+  glasba(dt);
+}
+
+/* ---------- risanje ---------- */
+const naris = (i, x, y) => g.drawImage(i, x - i.width/2 | 0, y - i.height | 0);
+function proga(){
+  const kam = st.y - 78, noc = st.n === 4, [, dol] = PROGE[st.n];
+  g.fillStyle = noc ? '#8f9cd0' : B.sneg; g.fillRect(0, 0, W, H);
+  g.fillStyle = noc ? '#7583bf' : B.senca;                       // pot in grbine
+  for (let sy = -(kam % 8); sy < H; sy += 8){
+    const y = sy + kam, s = pot(st.n, y);
+    g.fillRect(s - 60 | 0, sy | 0, 3, 5); g.fillRect(s + 58 | 0, sy | 0, 3, 5);
+    const q = Math.floor(y/8)*7919 % 311; g.fillRect((q + 311) % 311, sy | 0, 7, 1);
+  }
+  g.fillStyle = noc ? '#5562a8' : '#93a5d8';
+  for (const [x, y] of st.sledi) { g.fillRect(x - 3 | 0, y - kam | 0, 1, 2); g.fillRect(x + 2 | 0, y - kam | 0, 1, 2); }
+  const cy = dol - kam;                                          // cilj
+  if (cy < H + 20) { for (let i = 0; i < W; i += 8) for (let j = 0; j < 2; j++) { g.fillStyle = (i/8 + j) % 2 ? B.crna : B.bela; g.fillRect(i, cy + j*5 | 0, 8, 5); } }
+  const vse = [];
+  for (const o of st.ovire) if (o.y > kam - 5 && o.y < kam + H + 24) vse.push([o.y, () => naris(S[o.v], o.x, o.y - kam + 4)]);
+  for (const k of st.koce) if (k.y > kam - 5 && k.y < kam + H + 24) vse.push([k.y, () => {
+    naris(S.koca, k.x, k.y - kam);
+    const zx = k.x - k.s*20 | 0, zy = k.y - kam | 0;             // nabiralnik z zastavico
+    g.fillStyle = B.rjava; g.fillRect(zx, zy - 10, 2, 10); g.fillStyle = k.dobila ? B.zel2 : B.rdeca; g.fillRect(zx - 3, zy - 15, 8, 6);
+    if (!k.dobila && cas*4 % 2 < 1) { g.fillStyle = B.rumena; g.fillRect(zx - 1, zy - 21, 4, 4); }
+  }]);
+  vse.push([st.y, () => {
+    if (st.neranljiv > 0 && st.padec <= 0 && cas*12 % 2 < 1) return;
+    naris(st.padec > 0 ? S.padec : st.vx < -45 ? S.levo : st.vx > 45 ? S.desno : S.naprej, st.x, st.y - kam + 4);
+  }]);
+  vse.sort((a, b) => a[0] - b[0]).forEach(v => v[1]());
+  for (const p of st.paketi) naris(S.paket, p.x, p.y - kam - 8 - Math.sin(Math.min(1, p.t/.7)*Math.PI)*16);
+  g.fillStyle = B.bela; for (const d of st.delci) g.fillRect(d.x | 0, d.y - kam | 0, 3, 3);
+  const py = st.plaz - kam;                                      // plaz
+  if (py > -30) { g.fillStyle = B.bela; g.fillRect(0, 0, W, Math.max(0, py));
+    for (let i = 0; i < 17; i++) { const t = Math.sin(cas*9 + i*2)*4; krog(i*20, py + t + 2, 13, B.senca); krog(i*20, py + t - 1, 12, B.bela); } }
+  if (noc || st.n === 5) { g.fillStyle = B.bela; for (let i = 0; i < 60; i++) g.fillRect((i*73 + cas*(st.n === 5 ? 90 : 14)) % W | 0, (i*47 + cas*70 - st.y*.3 % H + H*40) % H | 0, 2, 2); }
+  // vrstica s podatki
+  g.fillStyle = B.temna; g.fillRect(0, 0, W, 14);
+  pis(`TOČKE ${String(st.tock).padStart(5, '0')}`, 4, 3, B.rumena, 9);
+  pis(`PAKETI ${st.dostav}/${PROGE[st.n][5]}`, 92, 3, st.dostav >= PROGE[st.n][5] ? '#6fe08a' : B.bela, 9);
+  pis('♥'.repeat(Math.max(0, st.zivljenj)), 170, 3, '#ff7a70', 9);
+  g.fillStyle = B.siva; g.fillRect(212, 6, 102, 3); g.fillStyle = B.bela; g.fillRect(212 + Math.max(0, st.plaz/dol*100) | 0, 4, 3, 7);
+  g.fillStyle = B.rdeca; g.fillRect(212 + Math.min(100, st.y/dol*100) | 0, 4, 3, 7);
+  if (st.napisT > 0) pis(st.napis, st.x, st.y - kam - 34 - (1.3 - st.napisT)*12, B.modra, 11, true);
+  if (cas < 2.2) { okvir(70, 92, 180, 42); pis(PROGE[st.n][0], W/2, 99, B.rumena, 14, true); pis(`DOSTAVI VSAJ ${PROGE[st.n][5]} PAKETOV`, W/2, 118, B.bela, 9, true); }
+}
+function okvir(x, y, w, h){ g.fillStyle = B.temna; g.fillRect(x, y, w, h); g.strokeStyle = '#8f86d8'; g.lineWidth = 2; g.strokeRect(x + 2, y + 2, w - 4, h - 4); }
+
+function naslov(){
+  g.fillStyle = '#2b2470'; g.fillRect(0, 0, W, H);
+  krog(296, 74, 13, B.rumena); krog(291, 70, 12, '#2b2470');
+  for (let i = 0; i < 40; i++) { g.fillStyle = B.bela; g.fillRect((i*83 + 11) % W, (i*37 + cas*18*(1 + i % 3)) % 170 | 0, 1 + i % 2, 1 + i % 2); }
+  for (let x = 0; x < W; x += 2) {                                // gore
+    const a = 104 + Math.abs((x*1.1) % 130 - 65)*.55 + (x*7 % 5); g.fillStyle = '#5a62b4'; g.fillRect(x, a, 2, H - a); g.fillStyle = B.sneg; g.fillRect(x, a, 2, 9 + x*3 % 7);
+    const b = 176 + Math.sin(x/40)*7; g.fillStyle = B.sneg; g.fillRect(x, b, 2, H - b);
+  }
+  naris(S.smreka, 24, 190); naris(S.smreka, 52, 196); naris(S.koca, 278, 190); naris(S.smreka, 306, 197);
+  g.save(); g.translate(150 + Math.sin(cas*1.2)*70, 200); g.scale(2, 2); naris(Math.cos(cas*1.2) > 0 ? S.desno : S.levo, 0, 0); g.restore();
+  pis('SNEŽNA POŠTA', W/2 + 2, 18, B.crna, 34, true); pis('SNEŽNA POŠTA', W/2, 16, B.rumena, 34, true);
+  pis('PAKETI NE ČAKAJO. PLAZ TUDI NE.', W/2, 54, B.bela, 10, true);
+  okvir(56, 72, 208, 32); pis(`◀  ${izbrana + 1}. ${PROGE[izbrana][0]}  ▶`, W/2, 78, izbrana < odprto ? B.bela : B.siva, 12, true);
+  pis(izbrana < odprto ? 'PRESLEDEK: START' : 'PROGA JE ŠE ZAKLENJENA', W/2, 92, B.rumena, 8, true);
+  g.fillStyle = B.temna; g.fillRect(0, 212, W, 28);
+  pis('◀ ▶ SMER   ▲ ZAVORA   ▼ HITREJE   PRESLEDEK MET', W/2, 215, B.bela, 9, true); pis(`REKORD ${rekord}    M: ZVOK ${glasno ? 'DA' : 'NE'}`, W/2, 227, B.rumena, 9, true);
+}
+function konec(){
+  proga(); okvir(50, 80, 220, 78);
+  if (stanje === 'cilj') {
+    const zad = st.n === PROGE.length - 1;
+    pis(st.uspeh ? (zad ? 'VSA POŠTA JE RAZNOŠENA!' : 'PROGA OPRAVLJENA!') : 'PREMALO DOSTAV', W/2, 88, B.rumena, 13, true);
+    pis(`PAKETI ${st.dostav} OD ${st.koce.length}   DODATEK ${st.dodatek}`, W/2, 108, B.bela, 9, true); pis(`TOČKE ${st.tock}`, W/2, 122, B.bela, 11, true);
+    pis(st.uspeh && !zad ? 'PRESLEDEK: NASLEDNJA PROGA' : 'PRESLEDEK: NAPREJ', W/2, 142, '#6fe08a', 9, true);
+  } else { pis(st.razlog, W/2, 90, '#ff7a70', 14, true); pis(`TOČKE ${st.tock}   REKORD ${rekord}`, W/2, 114, B.bela, 10, true); pis('PRESLEDEK: NASLOV', W/2, 140, '#6fe08a', 9, true); }
+}
+
+/* ---------- vnos ---------- */
+function pritisk(t){
+  if (!zv) try { zv = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+  if (zv && zv.state === 'suspended') zv.resume();
+  if (stanje === 'naslov') {
+    if (t === 'levo') izbrana = (izbrana + PROGE.length - 1) % PROGE.length;
+    if (t === 'desno') izbrana = (izbrana + 1) % PROGE.length;
+    if (t === 'met' && izbrana < odprto) zacni(izbrana);
+  } else if (stanje === 'igra') { if (t === 'met') vrzi(); if (t === 'izhod') { stanje = 'naslov'; cas = 0; } }
+  else if ((t === 'met' && cas > .7) || t === 'izhod') {
+    if (t === 'met' && stanje === 'cilj' && st.uspeh && st.n < PROGE.length - 1) zacni(st.n + 1, st.tock, Math.min(5, st.zivljenj + 1));
+    else { izbrana = Math.min(st.n, odprto - 1); stanje = 'naslov'; cas = 0; }
+  }
+}
+const KODE = {ArrowLeft:'levo', KeyA:'levo', ArrowRight:'desno', KeyD:'desno', ArrowUp:'zavora', KeyW:'zavora', ArrowDown:'hitro', KeyS:'hitro', Space:'met', Enter:'met', Escape:'izhod'};
+addEventListener('keydown', e => {
+  if (e.code === 'KeyM' && !e.repeat) glasno = !glasno;
+  const t = KODE[e.code]; if (!t) return;
+  e.preventDefault(); if (!e.repeat) pritisk(t); tipke[t] = true;
+});
+addEventListener('keyup', e => { const t = KODE[e.code]; if (t) tipke[t] = false; });
+addEventListener('blur', () => { for (const t in tipke) tipke[t] = false; });
+document.querySelectorAll('#dotik button').forEach(b => {
+  b.addEventListener('pointerdown', e => { e.preventDefault(); tipke[b.dataset.t] = true; pritisk(b.dataset.t); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => b.addEventListener(n, () => { tipke[b.dataset.t] = false; }));
+});
+
+/* ---------- zanka ---------- */
+let prej = 0;
+function korakIgre(dt){ cas += dt; if (stanje === 'igra') igraj(dt); }
+function narisi(){ if (stanje === 'naslov') naslov(); else if (stanje === 'igra') proga(); else konec(); }
+function zanka(t){ const dt = Math.min(.05, (t - prej)/1000 || 0); prej = t; korakIgre(dt); narisi(); requestAnimationFrame(zanka); }
+
+/* Preizkus: index.html#preizkus prevozi vse proge s preprostim samodejnim smučarjem in izpiše izid. */
+if (location.hash.startsWith('#preizkus')) {
+  const izid = [], do_ = +location.hash.split('=')[1] || 0;
+  const pilot = () => {
+    const cilj = pot(st.n, st.y + 40); let naj = 1e9, kam = 0;
+    for (const s of [-1, 0, 1]) { const x = st.x + s*34; let c = Math.abs(x - cilj)*.4;
+      for (const o of st.ovire) if (o.y > st.y - 4 && o.y < st.y + 75) for (const f of [.4, 1]) { const d = Math.abs(o.x - (st.x + s*34*f)); if (d < 18) c += (18 - d)*9; }
+      if (c < naj) { naj = c; kam = s; } }
+    tipke.levo = kam < 0; tipke.desno = kam > 0;
+    const k = st.koce.find(k => !k.dobila && k.y > st.y && k.y - st.y < 60); if (k && !st.paketi.length) vrzi();
+  };
+  for (let n = 0; n < PROGE.length; n++) { zacni(n); let i = 0; while (stanje === 'igra' && i++ < 20000) { pilot(); korakIgre(1/60); } izid.push(`${n + 1}:${stanje}/${st.dostav}/${PROGE[n][5]}/z${st.zivljenj}/${st.razlog || ''}`); }
+  document.title = izid.join(' | ');
+  const p = document.createElement('pre'); p.id = 'izid'; p.textContent = document.title;
+  if (do_) { zacni(do_ - 1); for (let i = 0; i < 700 && stanje === 'igra'; i++) { pilot(); korakIgre(1/60); } } else { stanje = 'naslov'; cas = 1; }
+  narisi(); document.body.append(p); p.style.cssText = 'position:fixed;bottom:0;font-size:9px;margin:0';
+} else requestAnimationFrame(zanka);
+</script>
+</body>
+</html>
